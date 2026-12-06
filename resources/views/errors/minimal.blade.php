@@ -1,5 +1,5 @@
 @php
-    $language = request()->cookie('baristta_language') === 'es' ? 'es' : 'en';
+    $language = request()->attributes->get('localization')['current'] ?? config('app.locale');
     $title = __($__env->yieldContent('title'), [], $language);
 @endphp
 <!doctype html>

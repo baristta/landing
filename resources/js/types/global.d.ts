@@ -17,6 +17,7 @@ declare module 'vite/client' {
 declare module '@inertiajs/core' {
     export interface InertiaConfig {
         sharedPageProps: {
+            localization: import('@/lib/landing/language').Localization;
             name: string;
             auth: Auth;
             sidebarOpen: boolean;

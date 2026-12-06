@@ -1123,7 +1123,7 @@ export function startHeart(viz, cv, spot, nodesRefs, rev, lights) {
             : null;
     if (ro) ro.observe(viz);
     if (document.fonts && document.fonts.ready)
-        document.fonts.ready.then(() => {
+        void document.fonts.ready.then(() => {
             if (alive) layout();
         });
     function resumeWhenVisible() {
@@ -1134,7 +1134,9 @@ export function startHeart(viz, cv, spot, nodesRefs, rev, lights) {
         last = now;
         raf = requestAnimationFrame(frame);
     }
-    document.addEventListener('visibilitychange', resumeWhenVisible, { signal: events.signal });
+    document.addEventListener('visibilitychange', resumeWhenVisible, {
+        signal: events.signal,
+    });
     const io =
         typeof IntersectionObserver !== 'undefined'
             ? new IntersectionObserver((en) => {

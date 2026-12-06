@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ request()->cookie('baristta_language') === 'es' ? 'es' : 'en' }}">
+<html lang="{{ request()->attributes->get('localization')['current'] ?? config('app.locale') }}">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

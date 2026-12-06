@@ -242,24 +242,46 @@ html:has(dialog[open]) {
     pointer-events: none;
     background:
         linear-gradient(0deg, #071731 0%, transparent 31%),
-        repeating-linear-gradient(0deg, transparent 0 17px, #99dfff35 17px 18px),
-        repeating-linear-gradient(90deg, transparent 0 17px, #99dfff35 17px 18px);
-    mask-image: linear-gradient(32deg, black 8%, transparent 51%, transparent 74%, #000a);
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 17px,
+            #99dfff35 17px 18px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 17px,
+            #99dfff35 17px 18px
+        );
+    mask-image: linear-gradient(
+        32deg,
+        black 8%,
+        transparent 51%,
+        transparent 74%,
+        #000a
+    );
 }
 .cover-signature {
     position: absolute;
     z-index: 1;
     inset: auto 7% 5%;
     border-top: 1px solid #b3e7ff91;
-    padding-top: .55em;
+    padding-top: 0.55em;
     color: white;
-    font: 600 clamp(14px, 1.35vw, 21px) 'Space Grotesk', sans-serif;
-    letter-spacing: -.025em;
+    font:
+        600 clamp(14px, 1.35vw, 21px) 'Space Grotesk',
+        sans-serif;
+    letter-spacing: -0.025em;
 }
 .cover-signature span {
     color: #a6e9ff;
-    font: .72em 'JetBrains Mono', monospace;
+    font:
+        0.72em 'JetBrains Mono',
+        monospace;
 }
 
-.cv-body[hidden] { display: none; }
-.cv-body { grid-area: 2 / 1; }
+.cv-body[hidden] {
+    display: none;
+}
+.cv-body {
+    grid-area: 2 / 1;
+}

@@ -23,11 +23,11 @@ Para trabajar en local, instala PHP 8.4 con soporte para SQLite, Composer, Node.
 
 ## Project commands / Comandos del proyecto
 
-| Command | English | Español |
-| --- | --- | --- |
-| `npm run build` | Build frontend assets | Compilar los recursos del frontend |
-| `npm run types:check` | Check Vue and TypeScript types | Comprobar los tipos de Vue y TypeScript |
-| `composer test` | Run PHP formatting checks, static analysis and tests | Verificar el formato PHP, ejecutar el análisis estático y las pruebas |
+| Command               | English                                              | Español                                                               |
+| --------------------- | ---------------------------------------------------- | --------------------------------------------------------------------- |
+| `npm run build`       | Build frontend assets                                | Compilar los recursos del frontend                                    |
+| `npm run types:check` | Check Vue and TypeScript types                       | Comprobar los tipos de Vue y TypeScript                               |
+| `composer test`       | Run PHP formatting checks, static analysis and tests | Verificar el formato PHP, ejecutar el análisis estático y las pruebas |
 
 ## License / Licencia
 

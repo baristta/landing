@@ -856,14 +856,11 @@
                           this.Reveal.getConfig().parallaxBackgroundRepeat),
                       (this.element.style.backgroundPosition =
                           this.Reveal.getConfig().parallaxBackgroundPosition),
-                      setTimeout(
-                          () => {
-                              this.Reveal.getRevealElement().classList.add(
-                                  'has-parallax-background',
-                              );
-                          },
-                          1,
-                      ))
+                      setTimeout(() => {
+                          this.Reveal.getRevealElement().classList.add(
+                              'has-parallax-background',
+                          );
+                      }, 1))
                     : ((this.element.style.backgroundImage = ''),
                       this.Reveal.getRevealElement().classList.remove(
                           'has-parallax-background',
@@ -993,14 +990,11 @@
             return null;
         }
         bubbleSlideContrastClassToElement(e, t) {
-            ['has-light-background', 'has-dark-background'].forEach(
-                (i) => {
-                    e.classList.contains(i)
-                        ? t.classList.add(i)
-                        : t.classList.remove(i);
-                },
-                this,
-            );
+            ['has-light-background', 'has-dark-background'].forEach((i) => {
+                e.classList.contains(i)
+                    ? t.classList.add(i)
+                    : t.classList.remove(i);
+            }, this);
         }
         update(e = !1) {
             let i = this.Reveal.getConfig(),
@@ -1079,12 +1073,9 @@
                     s,
                     this.Reveal.getRevealElement(),
                 ),
-                setTimeout(
-                    () => {
-                        this.element.classList.remove('no-transition');
-                    },
-                    10,
-                ));
+                setTimeout(() => {
+                    this.element.classList.remove('no-transition');
+                }, 10));
         }
         updateParallax() {
             let e = this.Reveal.getIndices();
@@ -1169,20 +1160,16 @@
                 ) {
                     let e = 0.8 * i.duration,
                         s = 0.2 * i.duration;
-                    (this.getUnmatchedAutoAnimateElements(t).forEach(
-                        (e) => {
-                            let t = this.getAutoAnimateOptions(e, i),
-                                s = 'unmatched';
-                            ((t.duration === i.duration &&
-                                t.delay === i.delay) ||
-                                ((s = 'unmatched-' + A++),
-                                r.push(
-                                    `[data-auto-animate="running"] [data-auto-animate-target="${s}"] { transition: opacity ${t.duration}s ease ${t.delay}s; }`,
-                                )),
-                                (e.dataset.autoAnimateTarget = s));
-                        },
-                        this,
-                    ),
+                    (this.getUnmatchedAutoAnimateElements(t).forEach((e) => {
+                        let t = this.getAutoAnimateOptions(e, i),
+                            s = 'unmatched';
+                        ((t.duration === i.duration && t.delay === i.delay) ||
+                            ((s = 'unmatched-' + A++),
+                            r.push(
+                                `[data-auto-animate="running"] [data-auto-animate-target="${s}"] { transition: opacity ${t.duration}s ease ${t.delay}s; }`,
+                            )),
+                            (e.dataset.autoAnimateTarget = s));
+                    }, this),
                         r.push(
                             `[data-auto-animate="running"] [data-auto-animate-target="unmatched"] { transition: opacity ${e}s ease ${s}s; }`,
                         ));
@@ -1398,44 +1385,39 @@
                     'pre',
                     (e) => e.nodeName + ':::' + e.textContent.trim(),
                 ),
-                i.forEach(
-                    (e) => {
-                        n(e.from, s)
-                            ? (e.options = { scale: !1 })
-                            : n(e.from, 'pre') &&
-                              ((e.options = {
+                i.forEach((e) => {
+                    n(e.from, s)
+                        ? (e.options = { scale: !1 })
+                        : n(e.from, 'pre') &&
+                          ((e.options = {
+                              scale: !1,
+                              styles: ['width', 'height'],
+                          }),
+                          this.findAutoAnimateMatches(
+                              i,
+                              e.from,
+                              e.to,
+                              '.hljs .hljs-ln-code',
+                              (e) => e.textContent,
+                              {
                                   scale: !1,
-                                  styles: ['width', 'height'],
-                              }),
-                              this.findAutoAnimateMatches(
-                                  i,
-                                  e.from,
-                                  e.to,
-                                  '.hljs .hljs-ln-code',
-                                  (e) => e.textContent,
-                                  {
-                                      scale: !1,
-                                      styles: [],
-                                      measure:
-                                          this.getLocalBoundingBox.bind(this),
-                                  },
-                              ),
-                              this.findAutoAnimateMatches(
-                                  i,
-                                  e.from,
-                                  e.to,
-                                  '.hljs .hljs-ln-numbers[data-line-number]',
-                                  (e) => e.getAttribute('data-line-number'),
-                                  {
-                                      scale: !1,
-                                      styles: ['width'],
-                                      measure:
-                                          this.getLocalBoundingBox.bind(this),
-                                  },
-                              ));
-                    },
-                    this,
-                ),
+                                  styles: [],
+                                  measure: this.getLocalBoundingBox.bind(this),
+                              },
+                          ),
+                          this.findAutoAnimateMatches(
+                              i,
+                              e.from,
+                              e.to,
+                              '.hljs .hljs-ln-numbers[data-line-number]',
+                              (e) => e.getAttribute('data-line-number'),
+                              {
+                                  scale: !1,
+                                  styles: ['width'],
+                                  measure: this.getLocalBoundingBox.bind(this),
+                              },
+                          ));
+                }, this),
                 i
             );
         }
@@ -1471,22 +1453,17 @@
                 }));
         }
         getUnmatchedAutoAnimateElements(e) {
-            return [].slice.call(e.children).reduce(
-                (e, t) => {
-                    const i = t.querySelector('[data-auto-animate-target]');
-                    return (
-                        t.hasAttribute('data-auto-animate-target') ||
-                            i ||
-                            e.push(t),
-                        t.querySelector('[data-auto-animate-target]') &&
-                            (e = e.concat(
-                                this.getUnmatchedAutoAnimateElements(t),
-                            )),
-                        e
-                    );
-                },
-                [],
-            );
+            return [].slice.call(e.children).reduce((e, t) => {
+                const i = t.querySelector('[data-auto-animate-target]');
+                return (
+                    t.hasAttribute('data-auto-animate-target') ||
+                        i ||
+                        e.push(t),
+                    t.querySelector('[data-auto-animate-target]') &&
+                        (e = e.concat(this.getUnmatchedAutoAnimateElements(t))),
+                    e
+                );
+            }, []);
         }
     }
     class L {
@@ -1556,16 +1533,13 @@
                         o.insertBefore(e.slideBackgroundElement, e)),
                     (l = e));
             };
-            (i.forEach(
-                (e, t) => {
-                    this.Reveal.isVerticalStack(e)
-                        ? e.querySelectorAll('section').forEach((e, i) => {
-                              d(e, t, i, !0);
-                          })
-                        : d(e, t, 0);
-                },
-                this,
-            ),
+            (i.forEach((e, t) => {
+                this.Reveal.isVerticalStack(e)
+                    ? e.querySelectorAll('section').forEach((e, i) => {
+                          d(e, t, i, !0);
+                      })
+                    : d(e, t, 0);
+            }, this),
                 this.createProgressBar(),
                 t(this.Reveal.getRevealElement(), '.stack').forEach((e) =>
                     e.remove(),
@@ -1960,13 +1934,10 @@
                 clearTimeout(this.hideProgressBarTimeout),
                 'auto' !== this.Reveal.getConfig().scrollProgress ||
                     this.draggingProgressBar ||
-                    (this.hideProgressBarTimeout = setTimeout(
-                        () => {
-                            this.progressBar &&
-                                this.progressBar.classList.remove('visible');
-                        },
-                        500,
-                    )));
+                    (this.hideProgressBarTimeout = setTimeout(() => {
+                        this.progressBar &&
+                            this.progressBar.classList.remove('visible');
+                    }, 500)));
         }
         prev() {
             this.viewportElement.scrollTop -= this.scrollTriggerHeight;
@@ -1986,20 +1957,17 @@
         }
         storeScrollPosition() {
             (clearTimeout(this.storeScrollPositionTimeout),
-                (this.storeScrollPositionTimeout = setTimeout(
-                    () => {
-                        (sessionStorage.setItem(
-                            'reveal-scroll-top',
-                            this.viewportElement.scrollTop,
+                (this.storeScrollPositionTimeout = setTimeout(() => {
+                    (sessionStorage.setItem(
+                        'reveal-scroll-top',
+                        this.viewportElement.scrollTop,
+                    ),
+                        sessionStorage.setItem(
+                            'reveal-scroll-origin',
+                            location.origin + location.pathname,
                         ),
-                            sessionStorage.setItem(
-                                'reveal-scroll-origin',
-                                location.origin + location.pathname,
-                            ),
-                            (this.storeScrollPositionTimeout = null));
-                    },
-                    50,
-                )));
+                        (this.storeScrollPositionTimeout = null));
+                }, 50)));
         }
         restoreScrollPosition() {
             const e = sessionStorage.getItem('reveal-scroll-top'),
@@ -2112,112 +2080,99 @@
                 g = [],
                 v = i[0].parentNode;
             let p = 1;
-            (i.forEach(
-                function (i, a) {
-                    if (!1 === i.classList.contains('stack')) {
-                        let l = (n - o) / 2,
-                            c = (r - d) / 2;
-                        const v = u[a];
-                        let m = Math.max(Math.ceil(v / r), 1);
-                        ((m = Math.min(m, e.pdfMaxPagesPerSlide)),
-                            ((1 === m && e.center) ||
-                                i.classList.contains('center')) &&
-                                (c = Math.max((r - v) / 2, 0)));
-                        const f = document.createElement('div');
-                        if (
-                            (g.push(f),
-                            (f.className = 'pdf-page'),
-                            (f.style.height =
-                                (r + e.pdfPageHeightOffset) * m + 'px'),
-                            h && (f.style.background = h),
-                            f.appendChild(i),
-                            (i.style.left = l + 'px'),
-                            (i.style.top = c + 'px'),
-                            (i.style.width = o + 'px'),
-                            this.Reveal.slideContent.layout(i),
-                            i.slideBackgroundElement &&
-                                f.insertBefore(i.slideBackgroundElement, i),
-                            e.showNotes)
-                        ) {
-                            const t = this.Reveal.getSlideNotes(i);
-                            if (t) {
-                                const i = 8,
-                                    s =
-                                        'string' == typeof e.showNotes
-                                            ? e.showNotes
-                                            : 'inline',
-                                    a = document.createElement('div');
-                                (a.classList.add('speaker-notes'),
-                                    a.classList.add('speaker-notes-pdf'),
-                                    a.setAttribute('data-layout', s),
-                                    (a.innerHTML = t),
-                                    'separate-page' === s
-                                        ? g.push(a)
-                                        : ((a.style.left = i + 'px'),
-                                          (a.style.bottom = i + 'px'),
-                                          (a.style.width = n - 2 * i + 'px'),
-                                          f.appendChild(a)));
-                            }
+            (i.forEach(function (i, a) {
+                if (!1 === i.classList.contains('stack')) {
+                    let l = (n - o) / 2,
+                        c = (r - d) / 2;
+                    const v = u[a];
+                    let m = Math.max(Math.ceil(v / r), 1);
+                    ((m = Math.min(m, e.pdfMaxPagesPerSlide)),
+                        ((1 === m && e.center) ||
+                            i.classList.contains('center')) &&
+                            (c = Math.max((r - v) / 2, 0)));
+                    const f = document.createElement('div');
+                    if (
+                        (g.push(f),
+                        (f.className = 'pdf-page'),
+                        (f.style.height =
+                            (r + e.pdfPageHeightOffset) * m + 'px'),
+                        h && (f.style.background = h),
+                        f.appendChild(i),
+                        (i.style.left = l + 'px'),
+                        (i.style.top = c + 'px'),
+                        (i.style.width = o + 'px'),
+                        this.Reveal.slideContent.layout(i),
+                        i.slideBackgroundElement &&
+                            f.insertBefore(i.slideBackgroundElement, i),
+                        e.showNotes)
+                    ) {
+                        const t = this.Reveal.getSlideNotes(i);
+                        if (t) {
+                            const i = 8,
+                                s =
+                                    'string' == typeof e.showNotes
+                                        ? e.showNotes
+                                        : 'inline',
+                                a = document.createElement('div');
+                            (a.classList.add('speaker-notes'),
+                                a.classList.add('speaker-notes-pdf'),
+                                a.setAttribute('data-layout', s),
+                                (a.innerHTML = t),
+                                'separate-page' === s
+                                    ? g.push(a)
+                                    : ((a.style.left = i + 'px'),
+                                      (a.style.bottom = i + 'px'),
+                                      (a.style.width = n - 2 * i + 'px'),
+                                      f.appendChild(a)));
                         }
-                        if (s) {
-                            const e = document.createElement('div');
-                            (e.classList.add('slide-number'),
-                                e.classList.add('slide-number-pdf'),
-                                (e.innerHTML = p++),
-                                f.appendChild(e));
-                        }
-                        if (e.pdfSeparateFragments) {
-                            const e = this.Reveal.fragments.sort(
-                                f.querySelectorAll('.fragment'),
-                                !0,
-                            );
-                            let t;
-                            (e.forEach(
-                                function (e, i) {
-                                    (t &&
-                                        t.forEach(function (e) {
-                                            e.classList.remove(
-                                                'current-fragment',
-                                            );
-                                        }),
-                                        e.forEach(
-                                            function (e) {
-                                                e.classList.add(
-                                                    'visible',
-                                                    'current-fragment',
-                                                );
-                                            },
-                                            this,
-                                        ));
-                                    const a = f.cloneNode(!0);
-                                    if (s) {
-                                        const e = i + 1;
-                                        a.querySelector(
-                                            '.slide-number-pdf',
-                                        ).innerHTML += '.' + e;
-                                    }
-                                    (g.push(a), (t = e));
-                                },
-                                this,
-                            ),
-                                e.forEach(function (e) {
-                                    e.forEach(function (e) {
-                                        e.classList.remove(
-                                            'visible',
-                                            'current-fragment',
-                                        );
-                                    });
-                                }));
-                        } else
-                            t(f, '.fragment:not(.fade-out)').forEach(
-                                function (e) {
-                                    e.classList.add('visible');
-                                },
-                            );
                     }
-                },
-                this,
-            ),
+                    if (s) {
+                        const e = document.createElement('div');
+                        (e.classList.add('slide-number'),
+                            e.classList.add('slide-number-pdf'),
+                            (e.innerHTML = p++),
+                            f.appendChild(e));
+                    }
+                    if (e.pdfSeparateFragments) {
+                        const e = this.Reveal.fragments.sort(
+                            f.querySelectorAll('.fragment'),
+                            !0,
+                        );
+                        let t;
+                        (e.forEach(function (e, i) {
+                            (t &&
+                                t.forEach(function (e) {
+                                    e.classList.remove('current-fragment');
+                                }),
+                                e.forEach(function (e) {
+                                    e.classList.add(
+                                        'visible',
+                                        'current-fragment',
+                                    );
+                                }, this));
+                            const a = f.cloneNode(!0);
+                            if (s) {
+                                const e = i + 1;
+                                a.querySelector(
+                                    '.slide-number-pdf',
+                                ).innerHTML += '.' + e;
+                            }
+                            (g.push(a), (t = e));
+                        }, this),
+                            e.forEach(function (e) {
+                                e.forEach(function (e) {
+                                    e.classList.remove(
+                                        'visible',
+                                        'current-fragment',
+                                    );
+                                });
+                            }));
+                    } else
+                        t(f, '.fragment:not(.fade-out)').forEach(function (e) {
+                            e.classList.add('visible');
+                        });
+                }
+            }, this),
                 await new Promise(requestAnimationFrame),
                 g.forEach((e) => v.appendChild(e)),
                 this.Reveal.slideContent.layout(this.Reveal.getSlidesElement()),
@@ -2286,12 +2241,9 @@
         sortAll() {
             this.Reveal.getHorizontalSlides().forEach((e) => {
                 let i = t(e, 'section');
-                (i.forEach(
-                    (e, t) => {
-                        this.sort(e.querySelectorAll('.fragment'));
-                    },
-                    this,
-                ),
+                (i.forEach((e, t) => {
+                    this.sort(e.querySelectorAll('.fragment'));
+                }, this),
                     0 === i.length &&
                         this.sort(e.querySelectorAll('.fragment')));
             });
@@ -2525,14 +2477,11 @@
                     this.Reveal.getRevealElement().classList.add(
                         'overview-deactivating',
                     ),
-                    setTimeout(
-                        () => {
-                            this.Reveal.getRevealElement().classList.remove(
-                                'overview-deactivating',
-                            );
-                        },
-                        1,
-                    ),
+                    setTimeout(() => {
+                        this.Reveal.getRevealElement().classList.remove(
+                            'overview-deactivating',
+                        );
+                    }, 1),
                     this.Reveal.getRevealElement().appendChild(
                         this.Reveal.getBackgroundsElement(),
                     ),
@@ -4318,15 +4267,11 @@
                         _.wrapper.setAttribute('role', 'application'));
                 })(),
                 A.postMessage && window.addEventListener('message', wt, !1),
-                setInterval(
-                    () => {
-                        ((!re.isActive() && 0 !== _.wrapper.scrollTop) ||
-                            0 !== _.wrapper.scrollLeft) &&
-                            ((_.wrapper.scrollTop = 0),
-                            (_.wrapper.scrollLeft = 0));
-                    },
-                    1e3,
-                ),
+                setInterval(() => {
+                    ((!re.isActive() && 0 !== _.wrapper.scrollTop) ||
+                        0 !== _.wrapper.scrollLeft) &&
+                        ((_.wrapper.scrollTop = 0), (_.wrapper.scrollLeft = 0));
+                }, 1e3),
                 document.addEventListener('fullscreenchange', kt),
                 document.addEventListener('webkitfullscreenchange', kt),
                 st().forEach((e) => {
@@ -4355,17 +4300,14 @@
                             : re.activate());
                 })(),
                 he.readURL(),
-                setTimeout(
-                    () => {
-                        (_.slides.classList.remove('no-transition'),
-                            _.wrapper.classList.add('ready'),
-                            Pe({
-                                type: 'ready',
-                                data: { indexh: c, indexv: h, currentSlide: v },
-                            }));
-                    },
-                    1,
-                ));
+                setTimeout(() => {
+                    (_.slides.classList.remove('no-transition'),
+                        _.wrapper.classList.add('ready'),
+                        Pe({
+                            type: 'ready',
+                            data: { indexh: c, indexv: h, currentSlide: v },
+                        }));
+                }, 1));
         }
         function Ee(e) {
             _.statusElement.textContent = e;
@@ -4755,14 +4697,11 @@
                     (g.classList.remove('present'),
                     g.setAttribute('aria-hidden', 'true'),
                     qe() &&
-                        setTimeout(
-                            () => {
-                                t(_.wrapper, f + '.stack').forEach((e) => {
-                                    He(e, 0);
-                                });
-                            },
-                            0,
-                        )));
+                        setTimeout(() => {
+                            t(_.wrapper, f + '.stack').forEach((e) => {
+                                He(e, 0);
+                            });
+                        }, 0)));
             e: for (let e = 0, t = $.length; e < t; e++) {
                 for (let t = 0; t < o.length; t++)
                     if (o[t] === $[e]) {
@@ -4788,14 +4727,9 @@
                 he.writeURL(),
                 ct(),
                 b &&
-                    (setTimeout(
-                        () => {
-                            _.slides.classList.remove(
-                                'disable-slide-transitions',
-                            );
-                        },
-                        0,
-                    ),
+                    (setTimeout(() => {
+                        _.slides.classList.remove('disable-slide-transitions');
+                    }, 0),
                     A.autoAnimate && ae.run(g, v)));
         }
         function $e(e, t, i, s) {
@@ -5086,15 +5020,12 @@
                         je() ||
                         de.isActive() ||
                         (Oe() && !le.availableRoutes().next && !0 !== A.loop) ||
-                        ((Q = setTimeout(
-                            () => {
-                                ('function' == typeof A.autoSlideMethod
-                                    ? A.autoSlideMethod()
-                                    : bt(),
-                                    ct());
-                            },
-                            G,
-                        )),
+                        ((Q = setTimeout(() => {
+                            ('function' == typeof A.autoSlideMethod
+                                ? A.autoSlideMethod()
+                                : bt(),
+                                ct());
+                        }, G)),
                         (Z = Date.now())),
                     S && S.setPlaying(-1 !== Q));
             }
@@ -5239,12 +5170,9 @@
             (document.fullscreenElement || document.webkitFullscreenElement) ===
                 _.wrapper &&
                 (e.stopImmediatePropagation(),
-                setTimeout(
-                    () => {
-                        (l.layout(), l.focus.focus());
-                    },
-                    1,
-                ));
+                setTimeout(() => {
+                    (l.layout(), l.focus.focus());
+                }, 1));
         }
         function Lt(e) {
             Oe() && !1 === A.loop ? (Ke(0, 0), gt()) : ee ? gt() : ut();

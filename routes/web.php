@@ -1,9 +1,11 @@
 <?php
 
+use App\Http\Controllers\HonoraryDedicationController;
+use App\Http\Controllers\LandingController;
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('/', 'landing')
+Route::get('/', LandingController::class)
     ->name('home');
 
-Route::inertia('/honorary-dedication', 'honorary-dedication')
+Route::get('/honorary-dedication', HonoraryDedicationController::class)
     ->name('honorary-dedication');
