@@ -1,0 +1,4 @@
+[     268ms] [LOG] 🔍 Browser logger active (MCP server detected). Posting to: http://127.0.0.1:8189/_boost/browser-logs @ http://127.0.0.1:8189/?preview=1:21
+[    2817ms] [ERROR] Failed to load resource: net::ERR_EMPTY_RESPONSE @ http://127.0.0.1:8189/baristta/developers/romaldy.png:1
+[    4647ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:8189/baristta/developers/santo.png:1
+[    5187ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:8189/baristta/developers/ariel.png:1

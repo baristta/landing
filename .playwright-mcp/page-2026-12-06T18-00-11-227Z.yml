@@ -1,0 +1,149 @@
+- generic [ref=f1e3]:
+  - banner [ref=f1e4]:
+    - generic [ref=f1e5]:
+      - link "Baristta, inicio" [ref=f1e6] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=f1e10]: baristta
+      - navigation "Principal" [ref=f1e11]:
+        - link "Módulos" [ref=f1e12] [cursor=pointer]:
+          - /url: "#modulos"
+        - link "Axis AI" [ref=f1e13] [cursor=pointer]:
+          - /url: "#axis"
+        - link "Desarrolladores" [ref=f1e14] [cursor=pointer]:
+          - /url: "#desarrolladores"
+  - generic [ref=f1e16]:
+    - generic [ref=f1e17]: Baristta Core · Ecosistema Laravel
+    - heading "Construye aplicaciones de gestión con Baristta" [level=1] [ref=f1e20]
+    - paragraph [ref=f1e21]: Incorpora permisos, auditoría, reportes y automatizaciones a tus proyectos del Ecosistema Laravel. Tu equipo define las reglas de cada negocio.
+  - region "Capacidades de Baristta" [ref=f1e22]:
+    - generic [ref=f1e23]:
+      - generic [ref=f1e24]:
+        - generic [ref=f1e30]:
+          - generic [ref=f1e31]:
+            - generic [ref=f1e32]: "01"
+            - generic [ref=f1e33]: Seguridad
+          - generic [ref=f1e34]: Historial de accesos y alertas de seguridad
+        - generic [ref=f1e42]:
+          - generic [ref=f1e43]:
+            - generic [ref=f1e44]: "02"
+            - generic [ref=f1e45]: Roles y permisos
+          - generic [ref=f1e46]: Cada usuario ve y hace solo lo que le toca
+        - generic [ref=f1e56]:
+          - generic [ref=f1e57]:
+            - generic [ref=f1e58]: "03"
+            - generic [ref=f1e59]: Fuentes de datos
+          - generic [ref=f1e60]: Consultas Eloquent y datos de APIs
+        - generic [ref=f1e67]:
+          - generic [ref=f1e68]:
+            - generic [ref=f1e69]: "04"
+            - generic [ref=f1e70]: Auditoría
+          - generic [ref=f1e71]: Historial de cambios en tus registros
+      - 'img "Corazón de Baristta latiendo: una mitad mecánica con engranajes y una mitad orgánica con flujo sanguíneo" [ref=f1e72]'
+      - generic [ref=f1e73]:
+        - generic [ref=f1e79]:
+          - generic [ref=f1e80]:
+            - generic [ref=f1e81]: "05"
+            - generic [ref=f1e82]: Axis AI
+          - generic [ref=f1e83]: Agentes y herramientas dentro del panel
+        - generic [ref=f1e89]:
+          - generic [ref=f1e90]:
+            - generic [ref=f1e91]: "06"
+            - generic [ref=f1e92]: Documentos PDF
+          - generic [ref=f1e93]: Plantillas, vista previa e impresión
+        - generic [ref=f1e99]:
+          - generic [ref=f1e100]:
+            - generic [ref=f1e101]: "07"
+            - generic [ref=f1e102]: Tableros
+          - generic [ref=f1e103]: Widgets y preferencias por usuario
+        - generic [ref=f1e108]:
+          - generic [ref=f1e109]:
+            - generic [ref=f1e110]: "08"
+            - generic [ref=f1e111]: Automatización
+          - generic [ref=f1e112]: Tareas programadas que corren solas
+  - generic [ref=f1e114]:
+    - generic [ref=f1e115]:
+      - generic [ref=f1e116]: // un solo núcleo
+      - heading "Una tabla, varios usos" [level=2] [ref=f1e117]
+      - paragraph [ref=f1e118]: Define la consulta, los filtros y el orden de los resultados. Reutiliza esa misma tabla para consultar un reporte, exportarlo y programar su envío.
+    - generic [ref=f1e119]:
+      - generic [ref=f1e120]:
+        - generic [ref=f1e121]: 01 / núcleo
+        - heading "Reportes y exportaciones" [level=3] [ref=f1e122]
+        - paragraph [ref=f1e123]: Crea páginas de reportes con tablas nativas, guarda filtros y exporta los resultados de Eloquent o de una API.
+      - generic [ref=f1e124]:
+        - generic [ref=f1e125]: 02 / seguridad
+        - heading "Seguridad y accesos" [level=3] [ref=f1e126]
+        - paragraph [ref=f1e127]: Consulta la actividad de autenticación y configura alertas de seguridad.
+      - generic [ref=f1e128]:
+        - generic [ref=f1e129]: 03 / control
+        - heading "Roles y permisos" [level=3] [ref=f1e130]
+        - paragraph [ref=f1e131]: Sincroniza roles y permisos. Las políticas de tu aplicación deciden qué operaciones puede ejecutar cada usuario.
+      - generic [ref=f1e132]:
+        - generic [ref=f1e133]: 04 / inteligencia
+        - heading "Axis AI" [level=3] [ref=f1e134]
+        - paragraph [ref=f1e135]: Conecta el chat del panel con los agentes y herramientas que habilites.
+      - generic [ref=f1e136]:
+        - generic [ref=f1e137]: 05 / documentos
+        - heading "Impresión y PDF" [level=3] [ref=f1e138]
+        - paragraph [ref=f1e139]: Define plantillas para imprimir registros, revisar una vista previa y descargar documentos.
+      - generic [ref=f1e140]:
+        - generic [ref=f1e141]: 06 / análisis
+        - heading "Tableros personalizables" [level=3] [ref=f1e142]
+        - paragraph [ref=f1e143]: Organiza los widgets del panel y conserva las preferencias de cada usuario.
+      - generic [ref=f1e144]:
+        - generic [ref=f1e145]: 07 / procesos
+        - heading "Automatización" [level=3] [ref=f1e146]
+        - paragraph [ref=f1e147]: Programa tareas y envíos de reportes. Consulta el historial de ejecuciones, fallos y reintentos.
+      - generic [ref=f1e148]:
+        - generic [ref=f1e149]: 08 / comunicación
+        - heading "Anuncios y campañas" [level=3] [ref=f1e150]
+        - paragraph [ref=f1e151]: Prepara campañas de correo, publica anuncios internos y consulta la bandeja de salida.
+  - generic [ref=f1e152]:
+    - generic [ref=f1e153]:
+      - text: // inteligencia artificial
+      - heading "Axis AI en tu panel" [level=2] [ref=f1e154]
+      - paragraph [ref=f1e155]: Conversa con un agente desde tu panel. Tu aplicación decide qué datos puede consultar y qué herramientas tiene a su alcance.
+      - generic [ref=f1e156]:
+        - term [ref=f1e157]: Acceso por usuario
+        - definition [ref=f1e158]: Define quién puede usar cada agente y autoriza las operaciones en el servidor.
+        - term [ref=f1e159]: Aprobación en el chat
+        - definition [ref=f1e160]: Las herramientas que requieren confirmación presentan una tarjeta para revisar la acción.
+        - term [ref=f1e161]: Seguimiento del uso
+        - definition [ref=f1e162]: Consulta las operaciones registradas y configura cuotas mensuales de tokens.
+    - img "Vórtice de partículas azules con estrellas rosas" [ref=f1e164]
+  - generic [ref=f1e165]:
+    - generic [ref=f1e166]:
+      - generic [ref=f1e167]:
+        - generic [ref=f1e168]: // para desarrolladores
+        - heading "Integra Core en tu proyecto" [level=2] [ref=f1e169]
+        - paragraph [ref=f1e170]: Instala el paquete con Composer y habilita las funciones que necesita tu panel.
+        - list [ref=f1e171]:
+          - listitem [ref=f1e172]:
+            - generic [ref=f1e175]: Ecosistema Laravel 13 · PHP 8.4+
+          - listitem [ref=f1e176]:
+            - generic [ref=f1e179]: Livewire 4.4+
+          - listitem [ref=f1e180]:
+            - generic [ref=f1e183]: También trabajamos con Vue.js
+      - generic [ref=f1e184]:
+        - generic [ref=f1e185]: terminal
+        - generic [ref=f1e190]: $ composer require "baristta/core:^1.0"
+    - generic [ref=f1e192]:
+      - heading "El equipo de Baristta" [level=2] [ref=f1e193]
+      - application "Desarrolladores de Baristta" [ref=f1e194]:
+        - generic [ref=f1e196]:
+          - generic [ref=f1e198]: Creador principal · 01 / 03
+          - heading [level=3] [ref=f1e199]:
+            - button "Romaldy Minaya" [ref=f1e200] [cursor=pointer]: Romaldy Minaya →
+          - link "@romaldyminaya ↗" [ref=f1e201] [cursor=pointer]:
+            - /url: https://xgc.do/@romaldyminaya
+        - complementary:
+          - button "Anterior" [ref=f1e205] [cursor=pointer]
+          - button "Siguiente" [ref=f1e207] [cursor=pointer]
+        - text: Speaker notes
+        - generic [ref=f1e209]: Creador principal · 01 / 03 Romaldy Minaya @romaldyminaya ↗
+  - contentinfo [ref=f1e210]:
+    - generic [ref=f1e211]:
+      - generic [ref=f1e212]: © 2026 Baristta
+      - navigation "Pie de página" [ref=f1e213]:
+        - link "Powered by XG Consulting" [ref=f1e214] [cursor=pointer]:
+          - /url: https://xgc.do/

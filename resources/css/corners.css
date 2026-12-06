@@ -1,0 +1,43 @@
+:root {
+    --radius-control: 11px;
+    --radius-card: 18px;
+    --radius-panel: 24px;
+    --radius-sheet: 30px;
+}
+/* Continuous corners need longer transitions into the straight edges. */
+@supports (corner-shape: squircle) {
+    :root {
+        --radius-control: 17px;
+        --radius-card: 28px;
+        --radius-panel: 38px;
+        --radius-sheet: 48px;
+    }
+    #app :where(div, article, button, a) {
+        corner-shape: squircle;
+    }
+    #team-deck .controls .controls-arrow {
+        corner-shape: round;
+    }
+}
+.module-card {
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-card);
+}
+.cv-body {
+    border-radius: var(--radius-sheet);
+}
+.cv-photo {
+    border-radius: var(--radius-panel);
+}
+#app button,
+#app a {
+    border-radius: var(--radius-control);
+}
+#app :is(button, a):focus-visible {
+    outline: 2px solid #4285ff;
+    outline-offset: 3px;
+}
+#team-deck .controls button.enabled:hover,
+.cv-open:hover {
+    background-color: #0365850e;
+}

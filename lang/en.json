@@ -1,0 +1,21 @@
+{
+    "Inicia sesión": "Sign in",
+    "Necesitas una sesión activa para acceder a esta página.": "Sign in to access this page.",
+    "Pago requerido": "Payment required",
+    "Se necesita un pago para acceder a este recurso.": "Payment is required to access this resource.",
+    "Acceso restringido": "Access restricted",
+    "Tu cuenta no tiene permiso para ver esta página.": "Your account does not have permission to view this page.",
+    "Página no encontrada": "Page not found",
+    "Puede que el enlace haya cambiado o que la dirección esté incompleta.": "The link may have changed or the address may be incomplete.",
+    "La sesión ha caducado": "Your session has expired",
+    "Vuelve al inicio para comenzar una nueva sesión.": "Return to the home page to start a new session.",
+    "Demasiadas solicitudes": "Too many requests",
+    "Espera un momento antes de volver a intentarlo.": "Please wait a moment before trying again.",
+    "Error del servidor": "Server error",
+    "No pudimos completar la solicitud. Inténtalo de nuevo en unos minutos.": "We could not complete your request. Try again in a few minutes.",
+    "Servicio temporalmente no disponible": "Service temporarily unavailable",
+    "Vuelve a intentarlo en unos minutos.": "Try again in a few minutes.",
+    "Solicitud no disponible": "Request unavailable",
+    "Revisa la dirección o vuelve al inicio.": "Check the address or return to the home page.",
+    "Volver al inicio": "Back to home"
+}

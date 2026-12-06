@@ -1,0 +1,76 @@
+{
+  "_SiteHeader-CHjBuUEH.js": {
+    "file": "assets/SiteHeader-CHjBuUEH.js",
+    "name": "SiteHeader",
+    "imports": [
+      "resources/js/app.ts"
+    ]
+  },
+  "_fonts-C9MNnjVw.css": {
+    "file": "assets/fonts-C9MNnjVw.css",
+    "src": "_fonts-C9MNnjVw.css"
+  },
+  "_instrument-sans-400-normal-D1W7dsQl.woff": {
+    "file": "assets/instrument-sans-400-normal-D1W7dsQl.woff",
+    "src": "_instrument-sans-400-normal-D1W7dsQl.woff"
+  },
+  "_instrument-sans-400-normal-DRC__1Mx.woff2": {
+    "file": "assets/instrument-sans-400-normal-DRC__1Mx.woff2",
+    "src": "_instrument-sans-400-normal-DRC__1Mx.woff2"
+  },
+  "_instrument-sans-500-normal-Dk9ku72i.woff2": {
+    "file": "assets/instrument-sans-500-normal-Dk9ku72i.woff2",
+    "src": "_instrument-sans-500-normal-Dk9ku72i.woff2"
+  },
+  "_instrument-sans-500-normal-Z6ESRlEs.woff": {
+    "file": "assets/instrument-sans-500-normal-Z6ESRlEs.woff",
+    "src": "_instrument-sans-500-normal-Z6ESRlEs.woff"
+  },
+  "_instrument-sans-600-normal-B7fBEWYG.woff2": {
+    "file": "assets/instrument-sans-600-normal-B7fBEWYG.woff2",
+    "src": "_instrument-sans-600-normal-B7fBEWYG.woff2"
+  },
+  "_instrument-sans-600-normal-B9e8oLYv.woff": {
+    "file": "assets/instrument-sans-600-normal-B9e8oLYv.woff",
+    "src": "_instrument-sans-600-normal-B9e8oLYv.woff"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-BGsBqRAv.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/app.ts": {
+    "file": "assets/app-BmRBERcn.js",
+    "name": "app",
+    "src": "resources/js/app.ts",
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/js/pages/honorary-dedication.vue",
+      "resources/js/pages/landing.vue"
+    ]
+  },
+  "resources/js/pages/honorary-dedication.vue": {
+    "file": "assets/honorary-dedication-BoXzQdaa.js",
+    "name": "honorary-dedication",
+    "src": "resources/js/pages/honorary-dedication.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.ts",
+      "_SiteHeader-CHjBuUEH.js"
+    ]
+  },
+  "resources/js/pages/landing.vue": {
+    "file": "assets/landing-Chj0dx1F.js",
+    "name": "landing",
+    "src": "resources/js/pages/landing.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_SiteHeader-CHjBuUEH.js",
+      "resources/js/app.ts"
+    ]
+  }
+}
