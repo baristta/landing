@@ -89,6 +89,6 @@
         <p>{{ __($__env->yieldContent('message'), [], $language) }}</p>
         <a href="{{ route('home') }}">{{ __('Volver al inicio', [], $language) }}</a>
     </main>
-    <script type="module" src="{{ asset('baristta/broken-heart.js') }}"></script>
+    @vite('resources/js/lib/errors/broken-heart.js')
 </body>
 </html>

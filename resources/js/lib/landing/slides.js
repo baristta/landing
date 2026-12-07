@@ -4,11 +4,12 @@ const sections = [
     { id: 'plataforma', label: 'Inicio' },
     { id: 'modulos', label: 'Módulos' },
     { id: 'axis', label: 'Axis AI' },
-    { id: 'desarrolladores', label: 'Desarrolladores' },
+    { id: 'implementacion', label: 'Implementación' },
 ];
 
 export function useLandingSlides() {
     const active = ref(0);
+    const outgoing = ref(null);
     const desktop = ref(false);
     const header = ref(null);
     const listeners = new AbortController();
@@ -32,6 +33,9 @@ export function useLandingSlides() {
     function select(index, record = true) {
         if (index < 0 || index >= sections.length || index === active.value)
             return;
+        outgoing.value = matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? null
+            : active.value;
         active.value = index;
         lockedUntil = performance.now() + 450;
         if (record) history.pushState(null, '', '#' + sections[index].id);
@@ -41,7 +45,11 @@ export function useLandingSlides() {
         });
     }
     function sync() {
-        const index = sections.findIndex((s) => '#' + s.id === location.hash);
+        const hash =
+            location.hash === '#desarrolladores'
+                ? '#implementacion'
+                : location.hash;
+        const index = sections.findIndex((s) => '#' + s.id === hash);
         if (desktop.value) select(Math.max(index, 0), false);
     }
     onMounted(() => {
@@ -50,6 +58,7 @@ export function useLandingSlides() {
         const root = headerElement.parentElement;
         const resize = () => {
             desktop.value = media.matches;
+            if (!desktop.value) outgoing.value = null;
             root.style.setProperty(
                 '--header-height',
                 headerElement.offsetHeight + 'px',
@@ -187,5 +196,5 @@ export function useLandingSlides() {
         listeners.abort();
         observer?.disconnect();
     });
-    return { active, desktop, sections, header };
+    return { active, desktop, outgoing, sections, header };
 }

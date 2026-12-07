@@ -2,17 +2,27 @@
 import DeveloperTeam from '@/components/landing/DeveloperTeam.vue';
 import { useLanguage } from '@/lib/landing/language';
 const { t } = useLanguage();
-const technologies = [
-    'Ecosistema Laravel 13 · PHP 8.4+',
-    'Livewire 4',
-    'Tailwind CSS',
-    'Bases de datos de Laravel · MySQL, MariaDB, PostgreSQL, SQLite y SQL Server',
-    'Laravel Cloud friendly',
+const steps = [
+    [
+        'Acceso',
+        'Cada responsable consulta los pedidos de las sucursales que tiene asignadas.',
+    ],
+    [
+        'Historial',
+        'Si un pedido cambia de estado, el responsable puede revisar el registro para ver quién hizo el cambio.',
+    ],
+    [
+        'Reportes',
+        'El equipo guarda un filtro de pedidos pendientes y programa el envío para los lunes. Si falla un envío, puede consultar el historial de ejecuciones y reintentos.',
+    ],
 ];
 </script>
 
 <template>
-    <section id="desarrolladores" style="padding: 96px 32px">
+    <section
+        id="implementacion"
+        style="padding: clamp(32px, 7svh, 96px) clamp(16px, 3vw, 32px)"
+    >
         <div
             style="
                 max-width: 1200px;
@@ -22,7 +32,7 @@ const technologies = [
                     auto-fit,
                     minmax(min(440px, 100%), 1fr)
                 );
-                gap: 64px;
+                gap: clamp(24px, 4vw, 64px);
                 align-items: center;
             "
         >
@@ -33,7 +43,7 @@ const technologies = [
                         font-size: 12px;
                         color: #475569;
                     "
-                    >{{ t('// Para desarrolladores') }}</span
+                    >{{ t('Tecnología propia') }}</span
                 >
                 <h2
                     style="
@@ -46,7 +56,7 @@ const technologies = [
                         text-wrap: balance;
                     "
                 >
-                    {{ t('Integra Core en tu proyecto') }}
+                    {{ t('Cómo desarrollamos con Baristta Core') }}
                 </h2>
                 <p
                     style="
@@ -59,117 +69,47 @@ const technologies = [
                 >
                     {{
                         t(
-                            'Con acceso al paquete privado, instala Core con Composer y habilita las funciones que necesita tu panel.',
+                            'Baristta Core es la tecnología propietaria que usamos para crear aplicaciones empresariales con Laravel. Cada proyecto parte de una base común para gestionar permisos, consultar cambios y programar reportes. Sobre esa base, el equipo desarrolla los flujos de trabajo que necesita cada negocio.',
                         )
                     }}
                 </p>
-                <ul
-                    style="
-                        margin: 8px 0 0;
-                        padding: 0;
-                        list-style: none;
-                        display: flex;
-                        flex-direction: column;
-                        gap: 12px;
-                        font-size: 15px;
-                        color: #334155;
-                    "
+                <p class="text-base leading-relaxed text-slate-600">
+                    {{
+                        t(
+                            'Para cada implementación definimos de dónde vienen los datos, quién puede consultarlos y qué decisiones debe apoyar el reporte. Los registros pueden venir de la aplicación Laravel o de una API del negocio. Las políticas de acceso determinan qué operaciones puede realizar cada rol.',
+                        )
+                    }}
+                </p>
+                <a
+                    href="#desarrolladores"
+                    aria-haspopup="dialog"
+                    aria-controls="team-profile"
+                    class="self-start font-semibold text-blue-700 hover:underline"
                 >
-                    <li
-                        v-for="item in technologies"
-                        :key="item"
-                        style="
-                            display: flex;
-                            gap: 10px;
-                            align-items: flex-start;
-                        "
-                    >
-                        <svg
-                            width="18"
-                            height="18"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="var(--acc)"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                            style="flex: none; margin-top: 2px"
-                        >
-                            <path d="M5 12l5 5 9-10"></path></svg
-                        ><span>{{ t(item) }}</span>
-                    </li>
-                </ul>
+                    {{ t('Conoce al equipo') }}
+                    <span aria-hidden="true">→</span>
+                </a>
             </div>
             <div
-                style="
-                    background: #0f172a;
-                    border-radius: var(--radius-panel);
-                    overflow: hidden;
-                    border: 1px solid #1e293b;
-                "
+                class="rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8"
             >
-                <div
-                    style="
-                        display: flex;
-                        align-items: center;
-                        gap: 8px;
-                        padding: 14px 18px;
-                        border-bottom: 1px solid #1e293b;
-                    "
+                <small class="font-mono text-slate-600">{{
+                    t('Ejemplo de uso')
+                }}</small>
+                <h3 class="mt-2 text-2xl font-semibold">
+                    {{ t('Un reporte semanal de pedidos pendientes') }}
+                </h3>
+                <ol
+                    class="mt-5 list-decimal space-y-4 pl-5 marker:text-blue-700"
                 >
-                    <span
-                        style="
-                            width: 10px;
-                            height: 10px;
-                            border-radius: 50%;
-                            background: #334155;
-                        "
-                    ></span>
-                    <span
-                        style="
-                            width: 10px;
-                            height: 10px;
-                            border-radius: 50%;
-                            background: #334155;
-                        "
-                    ></span>
-                    <span
-                        style="
-                            width: 10px;
-                            height: 10px;
-                            border-radius: 50%;
-                            background: #334155;
-                        "
-                    ></span>
-                    <span
-                        style="
-                            margin-left: 8px;
-                            font-family:
-                                'JetBrains Mono', ui-monospace, monospace;
-                            font-size: 12px;
-                            color: #94a3b8;
-                        "
-                        >terminal</span
+                    <li
+                        v-for="[title, description] in steps"
+                        :key="title"
+                        class="pl-1"
                     >
-                </div>
-                <div
-                    style="
-                        padding: 24px 22px 28px;
-                        display: flex;
-                        flex-direction: column;
-                        gap: 12px;
-                        font-family: 'JetBrains Mono', ui-monospace, monospace;
-                        font-size: 14px;
-                        line-height: 1.6;
-                        color: #e2e8f0;
-                        overflow-x: auto;
-                    "
-                >
-                    <div style="overflow-wrap: anywhere">
-                        $ composer require "baristta/core:^2.0"
-                    </div>
-                </div>
+                        <strong>{{ t(title) }}.</strong> {{ t(description) }}
+                    </li>
+                </ol>
             </div>
         </div>
         <DeveloperTeam />

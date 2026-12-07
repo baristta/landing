@@ -15,9 +15,6 @@
     #app :where(div, article, button, a) {
         corner-shape: squircle;
     }
-    #team-deck .controls .controls-arrow {
-        corner-shape: round;
-    }
 }
 .module-card {
     border: 1px solid #e2e8f0;
@@ -36,8 +33,4 @@
 #app :is(button, a):focus-visible {
     outline: 2px solid #4285ff;
     outline-offset: 3px;
-}
-#team-deck .controls button.enabled:hover,
-.cv-open:hover {
-    background-color: #0365850e;
 }

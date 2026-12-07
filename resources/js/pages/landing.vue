@@ -13,10 +13,10 @@ const slideContent = {
     plataforma: [HeroSection, CapabilitiesSection],
     modulos: [ModulesSection],
     axis: [AxisSection],
-    desarrolladores: [DevelopersSection, LandingFooter],
+    implementacion: [DevelopersSection, LandingFooter],
 };
 const { t } = provideLanguage();
-const { header, desktop, active, sections } = useLandingSlides();
+const { header, desktop, active, outgoing, sections } = useLandingSlides();
 </script>
 <template>
     <div
@@ -39,12 +39,20 @@ const { header, desktop, active, sections } = useLandingSlides();
                 :aria-current="active === index ? 'step' : undefined"
             ></a>
         </nav>
-        <main class="landing-slides" :class="{ presenting: desktop }">
+        <main
+            class="landing-slides"
+            :class="{ presenting: desktop, sliding: outgoing !== null }"
+            :style="{ '--slide-offset': active > outgoing ? '100%' : '-100%' }"
+        >
             <div
                 v-for="(slide, index) in sections"
                 :key="slide.id"
                 class="landing-slide"
-                :class="{ current: active === index }"
+                :class="{
+                    current: active === index,
+                    outgoing: outgoing === index,
+                }"
+                @animationend.self="index === active && (outgoing = null)"
                 :inert="desktop && active !== index"
                 tabindex="-1"
             >

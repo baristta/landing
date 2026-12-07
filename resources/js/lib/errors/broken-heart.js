@@ -2,8 +2,8 @@
 function startBrokenHeart(viz, cv) {
     const ctx = cv.getContext('2d');
     if (!ctx) return;
-    const beatRates = [46, 62, 34, 51];
-    const beatStrengths = [0.48, 0.22, 0.36, 0.28];
+    const beatRates = [23, 34, 15, 21, 28, 17];
+    const beatStrengths = [0.48, 0.16, 0.28, 0.39, 0.2, 0.31];
     const DENS = 1.6;
     const PSIZE = 0.27;
     const C = {
@@ -30,8 +30,6 @@ function startBrokenHeart(viz, cv) {
             phase < peak ? phase / peak : clamp01((end - phase) / (end - peak)),
         );
     const smoother = (x) => x * x * x * (x * (x * 6 - 15) + 10);
-    const easeIO = (x) =>
-        x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
     const clamp01 = (x) => Math.max(0, Math.min(1, x));
 
     // Muestreo de paths SVG (M, L, C, Z absolutos) sin tocar el DOM.
@@ -677,12 +675,12 @@ function startBrokenHeart(viz, cv) {
         const ph = cycles % 1,
             nb = Math.floor(cycles);
         const strength = beatStrengths[nb % beatStrengths.length];
-        const atria = on ? strength * pulse(ph, 0.14, 0.39) : 0;
+        const atria = on ? strength * pulse(ph, 0.18, 0.48) : 0;
         const vent = on
-            ? strength * pulse(Math.max(0, ph - 0.1), 0.21, 0.65)
+            ? strength * pulse(Math.max(0, ph - 0.1), 0.27, 0.78)
             : 0;
         const art = on
-            ? strength * pulse(Math.max(0, ph - 0.19), 0.22, 0.69)
+            ? strength * pulse(Math.max(0, ph - 0.19), 0.28, 0.78)
             : 0;
         const bp = reduce ? 1 : smoother(clamp01((el - INTRO * 0.55) / 1100));
         const introE = reduce ? 1 : smoother(clamp01(el / INTRO));
@@ -694,7 +692,7 @@ function startBrokenHeart(viz, cv) {
                 const wv = smoother(clamp01((y - 25) / 28));
                 // Contraction travels from apex to base, with a slight twist.
                 const wave = on
-                    ? pulse(Math.max(0, ph - 0.1 - 0.11 * (1 - wv)), 0.26, 0.76)
+                    ? pulse(Math.max(0, ph - 0.1 - 0.11 * (1 - wv)), 0.33, 0.78)
                     : 0;
                 const squeeze = amp * wv * (vent + soft * (wave - vent));
                 const f = 1 - amp * 0.05 * atria * (1 - wv);
@@ -709,7 +707,7 @@ function startBrokenHeart(viz, cv) {
             return [gx + (x - gx) * f, gy + (y - gy) * f];
         };
         // Advance one tooth per beat, then hold until the next contraction.
-        const strain = pulse(ph, 0.19, 0.54) * strength;
+        const strain = pulse(ph, 0.24, 0.66) * strength;
         const gAngle = GEARS.map(
             (g, i) =>
                 (g.phi ?? 0) +

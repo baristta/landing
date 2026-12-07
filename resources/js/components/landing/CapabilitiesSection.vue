@@ -60,7 +60,10 @@ onBeforeUnmount(() => stop?.());
 <template>
     <section
         :aria-label="t('Capacidades de Baristta')"
-        style="padding: 24px 32px 96px"
+        style="
+            padding: clamp(12px, 2svh, 24px) clamp(16px, 3vw, 32px)
+                clamp(24px, calc(18svh - 120px), 96px);
+        "
     >
         <div
             ref="viz"
@@ -70,11 +73,11 @@ onBeforeUnmount(() => stop?.());
                 max-width: 1240px;
                 margin: 0 auto;
                 display: grid;
-                grid-template-columns: minmax(0, 1fr) minmax(0, 500px) minmax(
+                grid-template-columns: minmax(0, 1fr) minmax(
                         0,
-                        1fr
-                    );
-                gap: 56px;
+                        min(40%, 48svh, 500px)
+                    ) minmax(0, 1fr);
+                gap: clamp(16px, calc(9vw - 80px), 56px);
                 align-items: center;
             "
         >
@@ -96,7 +99,7 @@ onBeforeUnmount(() => stop?.());
                     position: relative;
                     display: flex;
                     flex-direction: column;
-                    gap: 18px;
+                    gap: clamp(10px, 1.6svh, 18px);
                     align-items: flex-end;
                 "
             >
@@ -128,7 +131,7 @@ onBeforeUnmount(() => stop?.());
                     position: relative;
                     display: flex;
                     flex-direction: column;
-                    gap: 18px;
+                    gap: clamp(10px, 1.6svh, 18px);
                     align-items: flex-start;
                 "
             >

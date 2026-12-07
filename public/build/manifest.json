@@ -1,6 +1,6 @@
 {
-  "_PageHead-xhua-8Cx.js": {
-    "file": "assets/PageHead-xhua-8Cx.js",
+  "_PageHead-BCskT20Z.js": {
+    "file": "assets/PageHead-BCskT20Z.js",
     "name": "PageHead",
     "imports": [
       "resources/js/app.ts"
@@ -35,7 +35,7 @@
     "src": "_instrument-sans-600-normal-B9e8oLYv.woff"
   },
   "resources/css/app.css": {
-    "file": "assets/app-jmMwHQBb.css",
+    "file": "assets/app-DT-IHEwn.css",
     "name": "app",
     "names": [
       "app.css"
@@ -44,7 +44,7 @@
     "isEntry": true
   },
   "resources/js/app.ts": {
-    "file": "assets/app-BSDPHumJ.js",
+    "file": "assets/app-DkrMpwkk.js",
     "name": "app",
     "src": "resources/js/app.ts",
     "isEntry": true,
@@ -53,24 +53,30 @@
       "resources/js/pages/landing.vue"
     ]
   },
+  "resources/js/lib/errors/broken-heart.js": {
+    "file": "assets/broken-heart-D1G2AKT_.js",
+    "name": "broken-heart",
+    "src": "resources/js/lib/errors/broken-heart.js",
+    "isEntry": true
+  },
   "resources/js/pages/honorary-dedication.vue": {
-    "file": "assets/honorary-dedication-t-N7G6mT.js",
+    "file": "assets/honorary-dedication-_lYJPbQ9.js",
     "name": "honorary-dedication",
     "src": "resources/js/pages/honorary-dedication.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.ts",
-      "_PageHead-xhua-8Cx.js"
+      "_PageHead-BCskT20Z.js"
     ]
   },
   "resources/js/pages/landing.vue": {
-    "file": "assets/landing-BmwVUv9F.js",
+    "file": "assets/landing-5F7Mp6ip.js",
     "name": "landing",
     "src": "resources/js/pages/landing.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.ts",
-      "_PageHead-xhua-8Cx.js"
+      "_PageHead-BCskT20Z.js"
     ]
   }
 }

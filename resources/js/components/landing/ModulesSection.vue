@@ -58,7 +58,7 @@ const modules = [
     <section
         id="modulos"
         style="
-            padding: 96px 32px;
+            padding: clamp(32px, 7svh, 96px) clamp(16px, 3vw, 32px);
             border-top: 1px solid #eef2f6;
             background: #fafbfc;
         "
@@ -69,7 +69,7 @@ const modules = [
                 margin: 0 auto;
                 display: flex;
                 flex-direction: column;
-                gap: 48px;
+                gap: clamp(20px, 4svh, 48px);
             "
         >
             <div

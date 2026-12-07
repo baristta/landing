@@ -6,7 +6,11 @@ const { t } = useLanguage();
 <template>
     <section
         id="plataforma"
-        style="padding: 88px 32px 16px; text-align: center"
+        style="
+            padding: clamp(24px, calc(15svh - 88px), 88px)
+                clamp(16px, 3vw, 32px) 16px;
+            text-align: center;
+        "
     >
         <div
             style="
@@ -15,7 +19,7 @@ const { t } = useLanguage();
                 display: flex;
                 flex-direction: column;
                 align-items: center;
-                gap: 24px;
+                gap: clamp(12px, 2svh, 24px);
             "
         >
             <div
@@ -46,7 +50,7 @@ const { t } = useLanguage();
                     margin: 0;
                     font-family: 'Space Grotesk', system-ui, sans-serif;
                     font-weight: 600;
-                    font-size: clamp(40px, 5vw, 64px);
+                    font-size: clamp(40px, min(5vw, 6svh), 64px);
                     line-height: 1.02;
                     letter-spacing: -0.035em;
                     text-wrap: balance;
@@ -58,7 +62,7 @@ const { t } = useLanguage();
                 style="
                     margin: 0;
                     max-width: 640px;
-                    font-size: 19px;
+                    font-size: clamp(16px, 2svh, 19px);
                     line-height: 1.6;
                     color: #475569;
                     text-wrap: pretty;

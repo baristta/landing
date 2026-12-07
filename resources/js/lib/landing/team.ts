@@ -34,9 +34,9 @@ export const members = [
         name: 'Santo Mota',
         photo: '/baristta/developers/santo.png',
         alt: 'Retrato de Santo Mota',
-        role: 'Desarrollador de Baristta',
+        role: 'Arquitecto de software y consultor',
         summary:
-            'Desarrollador de Baristta y consultor con experiencia en SAP y programación ABAP.',
+            'Arquitecto de software y consultor con experiencia en SAP y programación ABAP.',
         details: [
             {
                 title: 'Consultoría SAP',
@@ -68,9 +68,9 @@ export const members = [
         name: 'Ariel Calcaño',
         photo: '/baristta/developers/ariel.png',
         alt: 'Retrato de Ariel Calcaño',
-        role: 'Aliado estratégico de Baristta',
+        role: 'Aliado estratégico',
         summary:
-            'Aliado estratégico de Baristta vinculado a Caxiar, empresa dominicana de software para el sector automotriz.',
+            'Aliado estratégico vinculado a Caxiar, empresa dominicana de software para el sector automotriz.',
         details: [
             {
                 title: 'Gestión de concesionarios',

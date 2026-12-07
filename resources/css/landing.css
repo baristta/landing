@@ -88,12 +88,11 @@ section[id] {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
     gap: 48px;
-    padding: 80px max(32px, calc((100vw - 1200px)/2));
+    padding: clamp(32px, 7svh, 80px)
+        max(clamp(16px, 3vw, 32px), calc((100% - 1200px)/2));
     align-items: center;
 }
-.axis-panel h2,
-.team h2,
-.profile h3 {
+.axis-panel h2 {
     font:
         600 clamp(30px, 4vw, 48px)/1.1 'Space Grotesk',
         sans-serif;
@@ -127,44 +126,10 @@ section[id] {
 .axis-panel dl {
     margin-top: 32px;
 }
-.team {
-    max-width: 1200px;
-    margin: 80px auto 0;
-}
-#team-deck {
-    height: 340px;
-    background: radial-gradient(circle at top, #e0f2fe, #f8fafc 70%);
-    border: 1px solid #dbe4ef;
-    border-radius: var(--radius-panel);
-    box-sizing: border-box;
-    color: #0f172a;
-}
-#team-deck .slides section {
-    height: 100%;
-    padding: 0;
-}
-.profile {
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    box-sizing: border-box;
-    padding: 0 12px 40px;
-}
-
-.profile small,
 .axis-panel small {
     font:
         13px 'JetBrains Mono',
         monospace;
-}
-.profile a,
-#team-deck .controls {
-    color: #036585;
-}
-.profile a:hover {
-    text-decoration: underline;
 }
 @media (max-width: 600px) {
     header nav {
@@ -238,23 +203,35 @@ header:has(+ .landing-slides) {
     scrollbar-gutter: stable;
     padding-inline: 30px;
 }
-.presenting > .current {
+.presenting > :is(.current, .outgoing) {
     display: block;
+}
+.presenting > :is(.current, .outgoing):has(> footer) {
+    display: grid;
+    grid-template-rows: 1fr auto;
 }
 .landing-slide:focus {
     outline: none;
 }
-@media (prefers-reduced-motion: no-preference) {
-    .presenting > .current {
-        animation: slide-arrival 450ms ease-in-out;
+.presenting > .outgoing {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+.presenting.sliding > .current {
+    animation: slide-in 450ms ease-in-out;
+}
+.presenting.sliding > .outgoing {
+    animation: slide-out 450ms ease-in-out both;
+}
+@keyframes slide-in {
+    from {
+        transform: translateY(var(--slide-offset));
     }
-    @keyframes slide-arrival {
-        from {
-            opacity: 0;
-        }
-        to {
-            opacity: 1;
-        }
+}
+@keyframes slide-out {
+    to {
+        transform: translateY(calc(-1 * var(--slide-offset)));
     }
 }
 .slide-dots {

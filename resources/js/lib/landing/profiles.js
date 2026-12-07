@@ -12,6 +12,10 @@ export function listenForProfiles() {
         }
         const previous = cards[active];
         active = index;
+        dialog.querySelectorAll('[data-member-index]').forEach((dot, i) => {
+            if (i === index) dot.setAttribute('aria-current', 'true');
+            else dot.removeAttribute('aria-current');
+        });
         card.hidden = false;
         card.inert = false;
         dialog.setAttribute('aria-labelledby', card.querySelector('h2').id);
@@ -44,7 +48,7 @@ export function listenForProfiles() {
             },
         );
     }
-    // Keep Reveal's document shortcuts out of the open profile.
+    // Handle arrow keys inside the open profile.
     window.addEventListener(
         'keydown',
         (event) => {
@@ -85,6 +89,12 @@ export function listenForProfiles() {
             dialog.getAnimations().map((animation) => animation.finished),
         );
         dialog.close();
+        if (location.hash === '#desarrolladores') {
+            history.replaceState(history.state, '', '#implementacion');
+            document
+                .getElementById('implementacion')
+                ?.scrollIntoView({ block: 'start' });
+        }
         dialog.classList.remove('closing');
         dialog.style.removeProperty('--exit-from');
     }
@@ -99,24 +109,38 @@ export function listenForProfiles() {
         { capture: true, signal: controller.signal },
     );
 
+    function openProfiles() {
+        if (location.hash !== '#desarrolladores') {
+            if (dialog.open) dialog.close();
+            return;
+        }
+        if (dialog.open) return;
+        showCard(0);
+        dialog.showModal();
+    }
+    window.addEventListener('hashchange', openProfiles, {
+        signal: controller.signal,
+    });
     document.addEventListener(
         'click',
         (event) => {
-            const trigger = event.target.closest('[data-cv]');
-            if (trigger) {
-                showCard(
-                    cards.findIndex(
-                        (card) => card.dataset.profile === trigger.dataset.cv,
-                    ),
-                );
-                trigger.focus({ preventScroll: true });
-                dialog.showModal();
-                dialog.scrollTop = 0;
+            const arrow = event.target.closest('.cv-arrow');
+            const dot = event.target.closest('[data-member-index]');
+            if (dot && !sliding) {
+                const index = Number(dot.dataset.memberIndex);
+                showCard(index, Math.sign(index - active));
             }
-            if (event.target.closest('.cv-close'))
-                void closeProfile(event.target.closest('dialog'));
+            if (arrow && !sliding) {
+                const direction = Number(arrow.dataset.direction);
+                showCard(
+                    (active + direction + cards.length) % cards.length,
+                    direction,
+                );
+            }
+            if (event.target.closest('.cv-close')) void closeProfile(dialog);
         },
         { signal: controller.signal },
     );
+    openProfiles();
     return () => controller.abort();
 }
