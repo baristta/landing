@@ -1,7 +1,4 @@
 @media (prefers-reduced-motion: no-preference) {
-    html:not(:has(dialog[open])) {
-        scroll-behavior: smooth;
-    }
     .cv[open] {
         animation: enter-profile 0.42s cubic-bezier(0.22, 0.7, 0.22, 1);
     }

@@ -81,6 +81,11 @@ a:hover {
 section[id] {
     scroll-margin-top: 90px;
 }
+@media (prefers-reduced-motion: no-preference) {
+    html:has(#plataforma):not(:has(dialog[open])) {
+        scroll-behavior: smooth;
+    }
+}
 .axis-panel {
     background: white;
     color: #0f172a;
@@ -181,84 +186,6 @@ section[id] {
             }
         }
     }
-}
-
-header:has(+ .slide-dots),
-header:has(+ .landing-slides) {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    background: white;
-}
-.landing-slides.presenting {
-    position: relative;
-    height: calc(100dvh - var(--header-height));
-    overflow: clip;
-}
-.presenting > .landing-slide {
-    display: none;
-    height: 100%;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-gutter: stable;
-    padding-inline: 30px;
-}
-.presenting > :is(.current, .outgoing) {
-    display: block;
-}
-.presenting > :is(.current, .outgoing):has(> footer) {
-    display: grid;
-    grid-template-rows: 1fr auto;
-}
-.landing-slide:focus {
-    outline: none;
-}
-.presenting > .outgoing {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-}
-.presenting.sliding > .current {
-    animation: slide-in 450ms ease-in-out;
-}
-.presenting.sliding > .outgoing {
-    animation: slide-out 450ms ease-in-out both;
-}
-@keyframes slide-in {
-    from {
-        transform: translateY(var(--slide-offset));
-    }
-}
-@keyframes slide-out {
-    to {
-        transform: translateY(calc(-1 * var(--slide-offset)));
-    }
-}
-.slide-dots {
-    position: fixed;
-    z-index: 12;
-    top: 50%;
-    left: 2px;
-    transform: translateY(-50%);
-    display: grid;
-}
-.slide-dots a {
-    display: grid;
-    place-items: center;
-    width: 28px;
-    height: 32px;
-}
-.slide-dots a::after {
-    content: '';
-    width: 8px;
-    height: 8px;
-    border: 1px solid #64748b;
-    border-radius: 50%;
-    background: white;
-}
-.slide-dots a[aria-current]::after {
-    background: #2563eb;
-    border-color: #2563eb;
 }
 
 .site-header {

@@ -3,6 +3,8 @@ export function listenForProfiles() {
     const dialog = document.getElementById('team-profile');
     const cards = [...dialog.querySelectorAll('[data-profile]')];
     let active = 0;
+    let returnHash = '';
+    let returnScrollY = 0;
     let sliding = false;
 
     function showCard(index, direction = 0) {
@@ -90,10 +92,10 @@ export function listenForProfiles() {
         );
         dialog.close();
         if (location.hash === '#desarrolladores') {
-            history.replaceState(history.state, '', '#implementacion');
-            document
-                .getElementById('implementacion')
-                ?.scrollIntoView({ block: 'start' });
+            const url = new URL(location.href);
+            url.hash = returnHash;
+            history.replaceState(history.state, '', url);
+            window.scrollTo({ top: returnScrollY, behavior: 'instant' });
         }
         dialog.classList.remove('closing');
         dialog.style.removeProperty('--exit-from');
@@ -109,21 +111,42 @@ export function listenForProfiles() {
         { capture: true, signal: controller.signal },
     );
 
-    function openProfiles() {
+    function openProfiles(previousHash = '') {
         if (location.hash !== '#desarrolladores') {
             if (dialog.open) dialog.close();
             return;
         }
         if (dialog.open) return;
+        returnHash = previousHash;
+        returnScrollY = window.scrollY;
         showCard(0);
         dialog.showModal();
     }
-    window.addEventListener('hashchange', openProfiles, {
-        signal: controller.signal,
-    });
+    window.addEventListener(
+        'hashchange',
+        (event) => openProfiles(new URL(event.oldURL).hash),
+        {
+            signal: controller.signal,
+        },
+    );
     document.addEventListener(
         'click',
         (event) => {
+            const trigger = event.target.closest('a[href="#desarrolladores"]');
+            if (
+                trigger &&
+                !event.defaultPrevented &&
+                !event.metaKey &&
+                !event.ctrlKey &&
+                !event.shiftKey &&
+                !event.altKey
+            ) {
+                event.preventDefault();
+                const previousHash = location.hash;
+                history.pushState(history.state, '', trigger.hash);
+                openProfiles(previousHash);
+                return;
+            }
             const arrow = event.target.closest('.cv-arrow');
             const dot = event.target.closest('[data-member-index]');
             if (dot && !sliding) {
