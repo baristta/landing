@@ -18,6 +18,11 @@ declare module '@inertiajs/core' {
     export interface InertiaConfig {
         sharedPageProps: {
             localization: import('@/lib/landing/language').Localization;
+            seo: {
+                title: string;
+                description: string;
+                alternates: Record<string, string>;
+            };
             name: string;
             auth: Auth;
             sidebarOpen: boolean;

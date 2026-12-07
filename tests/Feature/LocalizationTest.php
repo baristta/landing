@@ -17,7 +17,8 @@ test('pages share the configured languages and visitor preference', function (st
 })->with([
     ['/', 'landing', 'en', null, 'en'],
     ['/honorary-dedication', 'honorary-dedication', 'es', null, 'es'],
-    ['/', 'landing', 'en', 'es', 'es'],
+    ['/', 'landing', 'en', 'es', 'en'],
+    ['/es', 'landing', 'en', 'en', 'es'],
     ['/honorary-dedication', 'honorary-dedication', 'es', 'unknown', 'es'],
 ]);
 

@@ -7,6 +7,7 @@ defineProps({ member: Object });
     <article class="cv-body" :data-profile="member.id">
         <div class="cv-photo">
             <img
+                class="grayscale-50 hover:grayscale-0 motion-safe:transition-[filter] motion-safe:duration-500 motion-safe:ease-in-out"
                 :src="member.photo"
                 :alt="t(member.alt)"
                 loading="lazy"

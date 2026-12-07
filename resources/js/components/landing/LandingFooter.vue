@@ -1,8 +1,9 @@
 <script setup>
+import { honoraryDedication as localizedDedication } from '@/routes/localized';
 import { Link } from '@inertiajs/vue3';
 import { honoraryDedication as dedicatoria } from '@/routes';
 import { useLanguage } from '@/lib/landing/language';
-const { t } = useLanguage();
+const { language, isDefault, t } = useLanguage();
 </script>
 
 <template>
@@ -23,7 +24,11 @@ const { t } = useLanguage();
             <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
                 <span>© 2026 Baristta</span>
                 <Link
-                    :href="dedicatoria()"
+                    :href="
+                        isDefault
+                            ? dedicatoria()
+                            : localizedDedication(language)
+                    "
                     class="text-blue-700 hover:underline"
                     >{{ t('Dedicatoria') }}</Link
                 >

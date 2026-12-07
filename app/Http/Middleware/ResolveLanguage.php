@@ -19,8 +19,7 @@ class ResolveLanguage
         $configured = config('app.locale');
         $fallback = config('app.fallback_locale');
         $default = isset($available[$configured]) ? $configured : (isset($available[$fallback]) ? $fallback : array_key_first($available));
-        $cookie = $request->cookies->all()['baristta_language'] ?? null;
-        $current = is_string($cookie) && isset($available[$cookie]) ? $cookie : $default;
+        $current = $request->route('locale') ?? $default;
 
         $request->attributes->set('localization', compact('default', 'current', 'available'));
         app()->setLocale($current);

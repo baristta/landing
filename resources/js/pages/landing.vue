@@ -1,5 +1,5 @@
 <script setup>
-import { Head } from '@inertiajs/vue3';
+import PageHead from '@/components/shared/PageHead.vue';
 import { provideLanguage } from '@/lib/landing/language';
 import { useLandingSlides } from '@/lib/landing/slides';
 import SiteHeader from '@/components/shared/SiteHeader.vue';
@@ -27,7 +27,8 @@ const { header, desktop, active, sections } = useLandingSlides();
             background: #ffffff;
         "
     >
-        <Head :title="t('Inicio')" /><SiteHeader ref="header" landing />
+        <PageHead />
+        <SiteHeader ref="header" landing />
         <nav v-if="desktop" class="slide-dots" :aria-label="t('Secciones')">
             <a
                 v-for="(slide, index) in sections"

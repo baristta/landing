@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Http\PublicPageUrls;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -35,9 +36,16 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $route = str_replace('localized.', '', $request->route()->getName() ?? '');
+        $localization = $request->attributes->get('localization');
+
         return [
             ...parent::share($request),
-            'localization' => $request->attributes->get('localization'),
+            'localization' => $localization,
+            'seo' => fn () => [
+                ...__('seo.'.$route),
+                'alternates' => PublicPageUrls::translations($route, $localization['default']),
+            ],
             'name' => config('app.name'),
             'auth' => [
                 'user' => $request->user(),

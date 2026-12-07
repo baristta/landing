@@ -15,9 +15,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->prepend(ResolveLanguage::class);
         $middleware->encryptCookies(except: ['baristta_language']);
         $middleware->web(append: [
+            ResolveLanguage::class,
             HandleInertiaRequests::class,
             AddLinkHeadersForPreloadedAssets::class,
         ]);

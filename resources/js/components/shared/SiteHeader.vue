@@ -1,10 +1,17 @@
 <script setup lang="ts">
+import { home as localizedHome } from '@/routes/localized';
 import { home } from '@/routes';
 import { useLanguage } from '@/lib/landing/language';
-const { language, available, t } = useLanguage();
+const { language, available, isDefault, t } = useLanguage();
 const props = defineProps<{ landing?: boolean }>();
 const sectionLink = (id: string) =>
-    (props.landing ? '' : home.url()) + '#' + id;
+    (props.landing
+        ? ''
+        : isDefault.value
+          ? home.url()
+          : localizedHome.url(language.value)) +
+    '#' +
+    id;
 </script>
 <template>
     <header class="site-header" style="border-bottom: 1px solid #eef2f6">

@@ -1,13 +1,5 @@
-﻿import { usePage } from '@inertiajs/vue3';
-import {
-    computed,
-    inject,
-    onMounted,
-    provide,
-    ref,
-    type InjectionKey,
-    watch,
-} from 'vue';
+import { usePage } from '@inertiajs/vue3';
+import { computed, inject, onMounted, provide, type InjectionKey } from 'vue';
 import english from './english.json';
 
 export interface Localization {
@@ -22,39 +14,21 @@ function createLanguage() {
     const page = usePage();
     const options = computed(() => page.props.localization);
     const available = computed(() => options.value.available);
-    const current = ref(options.value.current);
+    const current = computed(() => options.value.current);
+    const isDefault = computed(() => current.value === options.value.default);
     const language = computed({
         get: () => current.value,
         set(value: string) {
             if (!Object.hasOwn(available.value, value)) return;
-            current.value = value;
             document.cookie = `baristta_language=${value}; Path=/; Max-Age=31536000; SameSite=Lax`;
+            window.location.assign(
+                page.props.seo.alternates[value] + window.location.hash,
+            );
         },
     });
-    function sync() {
-        const cookie = document.cookie
-            .split('; ')
-            .find((item) => item.startsWith('baristta_language='))
-            ?.split('=')[1];
-        current.value =
-            cookie && Object.hasOwn(available.value, cookie)
-                ? cookie
-                : options.value.current;
-        document.documentElement.lang = current.value;
-    }
-    onMounted(() => {
-        sync();
-        watch(options, sync);
-        watch(
-            current,
-            (value) => {
-                document.documentElement.lang = value;
-            },
-            { flush: 'sync' },
-        );
-    });
+    onMounted(() => document.getElementById('public-page-summary')?.remove());
     const t = (text: string) => catalogs[current.value]?.[text] ?? text;
-    return { language, available, t };
+    return { language, available, isDefault, t };
 }
 
 export const languageKey: InjectionKey<ReturnType<typeof createLanguage>> =

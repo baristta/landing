@@ -1,5 +1,7 @@
 @php
-    $language = request()->attributes->get('localization')['current'] ?? config('app.locale');
+    $preferred = request()->cookies->all()['baristta_language'] ?? null;
+    $language = request()->attributes->get('localization')['current']
+        ?? (is_string($preferred) && isset(config('app.supported_locales')[$preferred]) ? $preferred : config('app.locale'));
     $title = __($__env->yieldContent('title'), [], $language);
 @endphp
 <!doctype html>
@@ -12,7 +14,9 @@
         * { box-sizing: border-box; }
         body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 2rem 1rem; text-align: center; color: #192336; font-family: system-ui, sans-serif; background: radial-gradient(ellipse at center, #fff4f3, #fff 65%); }
         main { max-width: 40rem; }
-        svg { display: block; width: min(80vw, 21rem); margin: 0 auto 1.4rem; }
+        .error-heart { position: relative; width: min(84vw, 48svh, 30rem); aspect-ratio: 1; margin: 0 auto 1rem; }
+        .error-heart > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .error-heart.ready svg { display: none; }
         .pump { transform-origin: 32px 39px; }
         @media (prefers-reduced-motion: no-preference) {
             .pump { animation: failing-pulse 3.8s ease-in-out infinite; }
@@ -43,7 +47,9 @@
 </head>
 <body>
     <main>
-        <svg viewBox="7 -2 54 66" aria-hidden="true">
+        <div class="error-heart" aria-hidden="true">
+            <canvas></canvas>
+            <svg viewBox="0 0 64 64">
             <defs><pattern id="dots" width="1.15" height="1.15" patternUnits="userSpaceOnUse"><circle cx=".55" cy=".55" r=".2" fill="#ce3049"/></pattern></defs>
             <defs>
                 <pattern id="grid" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M4 0H0V4" fill="none" stroke="#eed4d6" stroke-width=".12"/></pattern>
@@ -77,10 +83,12 @@
                 </g>
             </g>
         </svg>
+        </div>
         <small>Baristta · Error @yield('code')</small>
         <h1>{{ $title }}</h1>
         <p>{{ __($__env->yieldContent('message'), [], $language) }}</p>
         <a href="{{ route('home') }}">{{ __('Volver al inicio', [], $language) }}</a>
     </main>
+    <script type="module" src="{{ asset('baristta/broken-heart.js') }}"></script>
 </body>
 </html>

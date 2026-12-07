@@ -29,10 +29,6 @@ export function startHeart(viz, cv, spot, nodesRefs, rev, lights) {
             phase < peak ? phase / peak : clamp01((end - phase) / (end - peak)),
         );
     const smoother = (x) => x * x * x * (x * (x * 6 - 15) + 10);
-    const backOut = (x) => {
-        const c = 1.4;
-        return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2;
-    };
     const easeIO = (x) =>
         x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
     const clamp01 = (x) => Math.max(0, Math.min(1, x));
@@ -522,6 +518,9 @@ export function startHeart(viz, cv, spot, nodesRefs, rev, lights) {
             ),
         };
     });
+    const transferPath = sampler(
+        'M27 26 L29.5 25 C29 18 30 10.5 34 10 C38 9.5 41 11 41 17 L41 24',
+    );
 
     // ---------- Escena: hilos hacia los nodos + corazón ----------
     const ctx = cv.getContext('2d');
@@ -755,10 +754,6 @@ export function startHeart(viz, cv, spot, nodesRefs, rev, lights) {
     let start = null,
         last = 0,
         lastBeat = -1;
-    let rot = 0,
-        rotFrom = 0,
-        rotTo = 0,
-        rotAt = -1e9;
     let bits = [],
         packets = [],
         rings = [],
@@ -814,9 +809,6 @@ export function startHeart(viz, cv, spot, nodesRefs, rev, lights) {
 
         if (on && nb !== lastBeat) {
             lastBeat = nb;
-            rotFrom = rot;
-            rotTo += TAU / GEARS[0].n;
-            rotAt = t + 0.1 * period;
             for (let i = 0; i < 3; i++) {
                 const src = i % 2 ? [34, 3] : [47.5, 16.8];
                 const a =
@@ -846,10 +838,6 @@ export function startHeart(viz, cv, spot, nodesRefs, rev, lights) {
                 }
             }
         }
-        if (t >= rotAt)
-            rot =
-                rotFrom +
-                (rotTo - rotFrom) * backOut(clamp01((t - rotAt) / 460));
         bits = bits.filter((b) => t - b.b < 1200);
 
         const ease = reduce ? 1 : 1 - Math.exp(-elapsed / 240);
@@ -857,9 +845,9 @@ export function startHeart(viz, cv, spot, nodesRefs, rev, lights) {
             (v, i) => (energy[i] += (Number(i === hover) - v) * ease),
         );
         charge += (energy.reduce((a, b) => a + b, 0) - charge) * ease;
-        const deform = (x, y, kind, gx, gy, rigid) => {
-            const soft = rigid ? 0 : smoother(clamp01((x - SPLIT) / 7));
-            const amp = 0.55 + soft * (0.45 + 0.14 * charge);
+        const deform = (x, y, kind, gx, gy) => {
+            const soft = smoother(clamp01((x - SPLIT) / 7));
+            const amp = soft * (1 + 0.14 * charge);
             if (kind === 'body') {
                 const wv = smoother(clamp01((y - 25) / 28));
                 // Contraction travels from apex to base, with a slight twist.
@@ -878,7 +866,10 @@ export function startHeart(viz, cv, spot, nodesRefs, rev, lights) {
             const f = 1 + 0.08 * art * (kind === 'artery' ? 1 : 0.4) * amp;
             return [gx + (x - gx) * f, gy + (y - gy) * f];
         };
-        const th0 = rot + (1 - introE) * -2.2;
+        // Advance one tooth per beat, then hold until the next contraction.
+        const toothProgress = smoother(clamp01(ph / 0.62));
+        const th0 =
+            ((nb + toothProgress) * TAU) / GEARS[0].n + (1 - introE) * -2.2;
         const gAngle = GEARS.map((g, gi) =>
             gi === 0
                 ? th0
@@ -887,7 +878,6 @@ export function startHeart(viz, cv, spot, nodesRefs, rev, lights) {
                   Math.PI +
                   Math.PI / g.n,
         );
-        const gCenter = GEARS.map((g) => deform(g.x, g.y, 'body', 0, 0, true));
         const wr = ph * 50,
             wf = on ? clamp01(1 - wr / 46) : 0;
 
@@ -978,7 +968,7 @@ export function startHeart(viz, cv, spot, nodesRefs, rev, lights) {
             halo.addColorStop(0, C.accent);
             halo.addColorStop(1, 'transparent');
             ctx.fillStyle = halo;
-            ctx.globalAlpha = charge * (0.14 + 0.06 * vent);
+            ctx.globalAlpha = charge * 0.14;
             ctx.fillRect(CX - 23, CY - 23, 46, 46);
             ctx.globalAlpha = 1;
         }
@@ -991,8 +981,8 @@ export function startHeart(viz, cv, spot, nodesRefs, rev, lights) {
             let x, y;
             if (p.gear !== undefined) {
                 const a = p.aa + gAngle[p.gear];
-                x = gCenter[p.gear][0] + Math.cos(a) * p.rr;
-                y = gCenter[p.gear][1] + Math.sin(a) * p.rr;
+                x = GEARS[p.gear].x + Math.cos(a) * p.rr;
+                y = GEARS[p.gear].y + Math.sin(a) * p.rr;
             } else {
                 x = p.x;
                 y = p.y;
@@ -1000,11 +990,9 @@ export function startHeart(viz, cv, spot, nodesRefs, rev, lights) {
                     x += p.wob * Math.sin(t * 0.0011 + p.ph);
                     y += p.wob * Math.cos(t * 0.0009 + p.ph * 1.3);
                 }
-                const q = deform(x, y, p.kind, p.gx, p.gy, p.rigid);
-                x = q[0];
-                y = q[1];
+                if (!p.rigid) [x, y] = deform(x, y, p.kind, p.gx, p.gy);
             }
-            let z = p.z * (1 + vent * (p.rigid ? 0.05 : 0.14));
+            let z = p.rigid ? p.z : p.z * (1 + vent * 0.14);
             let color = C[p.color];
             if (p.right && wf > 0) {
                 const hl =
@@ -1056,6 +1044,18 @@ export function startHeart(viz, cv, spot, nodesRefs, rev, lights) {
                 dot(C.ink, bp * 0.9, 20.5, y, Math.max(minR, 0.48 * zScale));
             dot(C.ink, bp, 20.5, py - 11, Math.max(minR, 0.8 * zScale));
         }
+        if (on) {
+            const progress = (ph - 0.1) / 0.75;
+            for (let i = 0; i < 6; i++) {
+                const u = progress - i * 0.019;
+                if (u <= 0 || u >= 1) continue;
+                const { x, y } = transferPath.at(u * transferPath.L);
+                const [px, py] = deform(x, y, 'artery', 34, 17);
+                const strength =
+                    (1 - i / 6) * Math.min(1, u * 18, (1 - u) * 15);
+                dot(C.accent, strength, px, py, 0.39 - i * 0.042);
+            }
+        }
         if (bp > 0 && !reduce) {
             const surge = 0.6 + 0.92 * vent + 0.33 * art;
             flows.forEach((f) => {
@@ -1072,7 +1072,7 @@ export function startHeart(viz, cv, spot, nodesRefs, rev, lights) {
                         let x = a0[0] + (a1[0] - a0[0]) * fr,
                             y = a0[1] + (a1[1] - a0[1]) * fr;
                         if (x < SPLIT + 0.3) continue;
-                        const q = deform(x, y, f.kind, f.gx, f.gy, false);
+                        const q = deform(x, y, f.kind, f.gx, f.gy);
                         const fade = Math.min(1, u / 0.08, (1 - u) / 0.08);
                         dot(
                             C.flow,

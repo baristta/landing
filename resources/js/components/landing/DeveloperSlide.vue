@@ -8,6 +8,7 @@ defineProps({ member: Object });
         <div class="profile">
             <div class="team-avatar">
                 <img
+                    class="grayscale-50 hover:grayscale-0 motion-safe:transition-[filter] motion-safe:duration-500 motion-safe:ease-in-out"
                     :src="member.photo"
                     alt=""
                     loading="lazy"
