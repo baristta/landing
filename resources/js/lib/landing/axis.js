@@ -1,155 +1,318 @@
-export function mountAxis(root) {
-    let visible = false;
-    const canvas = root.querySelector('canvas');
-    let c, dust;
-    const durationMs = () => 1000 * (5 + Math.floor(Math.random() * 6));
-    let remaining = durationMs();
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    const { sin, cos, sqrt, PI, random } = Math,
-        turn = 2 * PI;
-    let target = 0,
-        activity = 0,
-        phase = 0,
-        previous,
-        frame,
-        paused = motion.matches;
-    const createDust = () =>
-        Array.from({ length: 1850 }, (_, i) => ({
-            u: random(),
-            arm: i % 5,
-            offset:
-                (random() + random() + random() - 1.5) * (i % 4 ? 0.23 : 1.2),
-            size: 0.45 + random() * 1.15,
-            speed: 0.85 + 0.3 * random(),
-        }));
-    function dot(x, y, r, color, alpha = 1) {
-        c.fillStyle = color;
-        c.globalAlpha = alpha;
-        c.beginPath();
-        c.arc(x, y, r, 0, turn);
-        c.fill();
+const tau = Math.PI * 2;
+const { sin, cos, pow } = Math;
+// Use the heart's outline density and particle radius in a 500-unit scene.
+const unit = 500 / 64;
+const density = 1.6;
+export const pitch = (0.7 * unit) / density;
+export const radius = (0.48 * 0.27 * unit) / density ** 0.4;
+
+function fit(context, pixels) {
+    context.canvas.width = context.canvas.height = pixels;
+    const scale = pixels / 500;
+    context.setTransform(scale, 0, 0, scale, pixels / 2, pixels / 2);
+}
+
+// Walk the length of the curve so bends and straight sections have the same spacing.
+function dottedCurve(point, visit, spacing = pitch) {
+    let [x, y] = point(0);
+    let remaining = spacing;
+    visit(x, y, 0);
+    let count = 1;
+    for (let i = 1; i <= 1200; i++) {
+        const [nextX, nextY] = point(i / 1200);
+        const length = Math.hypot(nextX - x, nextY - y);
+        if (remaining <= length) {
+            const fraction = remaining / length;
+            visit(
+                x + (nextX - x) * fraction,
+                y + (nextY - y) * fraction,
+                count++,
+            );
+            remaining += spacing;
+        }
+        remaining -= length;
+        x = nextX;
+        y = nextY;
     }
-    function draw(now) {
-        if (!visible || document.hidden) return;
-        const delta = Math.max(0, now - (previous ?? now));
-        if (!paused && visible && !document.hidden) {
-            remaining -= delta;
-            while (remaining <= 0) {
-                target = 1 - target;
-                remaining += durationMs();
+}
+
+function dot(ctx, x, y, size, color, opacity = 1) {
+    ctx.globalAlpha = opacity;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(x, y, size, 0, tau);
+    ctx.fill();
+}
+export const planets = [
+    'Usuario',
+    'Agentes',
+    'Herramientas',
+    'Acciones',
+    'Tareas',
+];
+const ink = '#334155',
+    steel = '#4F6D8F',
+    accent = '#2563EB',
+    flow = '#E24B4A';
+// Node zero is Axis. Each step can carry several simultaneous signals.
+
+const steps = [['10'], ['02', '03'], ['24', '35'], ['40', '50'], ['01']];
+export const threads = [];
+const nodes = [
+    [250, 250],
+    ...planets.map((_, i) => {
+        const angle = (i * tau) / 5 - Math.PI / 2;
+        const r = 183;
+        return [250 + r * cos(angle), 250 + r * sin(angle)];
+    }),
+];
+const paths = new Map();
+
+for (const edge of new Set(steps.flat())) {
+    const [a, b] = edge;
+    const [x, y] = nodes[a],
+        [endX, endY] = nodes[b];
+    const bend = (a === '0' || b === '0' ? 0.12 : 0.21) * (a < b ? 1 : -1);
+    const cx = (x + endX) / 2 + (endY - y) * bend;
+    const cy = (y + endY) / 2 - (endX - x) * bend;
+    if (!paths.has(b + a)) {
+        threads.push(`M${x} ${y} Q${cx} ${cy} ${endX} ${endY}`);
+    }
+    paths.set(edge, (t) => {
+        const u = 1 - t;
+        return [
+            u * u * x + 2 * u * t * cx + t * t * endX - 250,
+            u * u * y + 2 * u * t * cy + t * t * endY - 250,
+        ];
+    });
+}
+
+export function mountAxis(art) {
+    const base = art.querySelector('.axis-spiral').getContext('2d');
+    const pulse = art.querySelector('.axis-pulses').getContext('2d');
+    if (!base || !pulse) return;
+    const threadsLayer = art.querySelector('.axis-threads');
+    const bodies = Array.from(art.querySelectorAll('.axis-planets > g'));
+    const labels = bodies.map((body) => body.querySelector('text'));
+    const bounds = labels.map(
+        (label) => 242 - label.getComputedTextLength() / 2,
+    );
+    function communicate(time) {
+        const orbit = (tau * (time % 150)) / 150;
+        threadsLayer.style.transform = `rotate(${orbit}rad)`;
+        bodies.forEach((body, i) => {
+            const [x, y] = nodes[i + 1];
+            const dx = (x - 250) * cos(orbit) - (y - 250) * sin(orbit);
+            const dy = (x - 250) * sin(orbit) + (y - 250) * cos(orbit);
+            body.setAttribute(
+                'transform',
+                `translate(${250 + dx} ${250 + dy})`,
+            );
+            const offset = Math.max(-bounds[i], Math.min(bounds[i], dx)) - dx;
+            labels[i].setAttribute('transform', `translate(${offset} -32)`);
+        });
+        pulse.save();
+        pulse.rotate(orbit);
+        const position = time / 1.1;
+        const step = Math.floor(position) % steps.length;
+        const progress = position % 1;
+        const previous = steps[(step + steps.length - 1) % steps.length];
+        const hit = Math.exp(-progress * 6);
+        for (const target of new Set(previous.map((edge) => edge[1]))) {
+            const [x, y] = nodes[target];
+            const radius = target === '0' ? 58 : 25;
+            pulse.strokeStyle = accent;
+            pulse.lineWidth = 1.2;
+            pulse.globalAlpha = Math.sqrt(hit);
+            pulse.beginPath();
+            pulse.arc(x - 250, y - 250, radius + 20 * (1 - hit), 0, tau);
+            pulse.stroke();
+        }
+        for (const edge of steps[step]) {
+            const path = paths.get(edge);
+            const distance = Math.hypot(
+                nodes[edge[0]][0] - nodes[edge[1]][0],
+                nodes[edge[0]][1] - nodes[edge[1]][1],
+            );
+            const start = (edge[0] === '0' ? 58 : 22) / distance;
+            const end = 1 - (edge[1] === '0' ? 58 : 22) / distance;
+            const t =
+                start + (end - start) * (0.5 - 0.5 * cos(progress * Math.PI));
+            const color = edge[1] === '1' || edge[1] === '0' ? flow : accent;
+            for (let j = 0; j <= 48; j++) {
+                const u = j / 48;
+                const glow = pow(0.5 + 0.5 * cos(tau * (u - t)), 12);
+                dot(pulse, ...path(u), 1 + glow, color, 0.16 + 0.65 * glow);
+            }
+            for (let j = 0; j < 7 && t >= j * 0.018; j++) {
+                dot(
+                    pulse,
+                    ...path(t - j * 0.018),
+                    3.6 - j * 0.34,
+                    color,
+                    1 - j / 7,
+                );
             }
         }
-        const state = target ? 'thinking' : 'idle';
-        if (canvas.dataset.state !== state) canvas.dataset.state = state;
-        const dt = Math.min(0.05, delta / 1000);
+        pulse.restore();
+        return previous.some((edge) => edge[1] === '0') ? hit : 0;
+    }
+    function paintBackground() {
+        base.fillStyle = '#94A3B8';
+        base.globalAlpha = 0.14;
+        for (let n = -216; n <= 216; n += 24) {
+            base.fillRect(0, n, 216, 0.8);
+            if (n >= 0) base.fillRect(n, -216, 0.8, 432);
+        }
+        base.strokeStyle = steel;
+        base.globalAlpha = 0.55;
+        base.setLineDash([6, 6]);
+        base.beginPath();
+        base.moveTo(0, -230);
+        base.lineTo(0, 230);
+        base.moveTo(66, -58);
+        base.lineTo(205, -58);
+        base.moveTo(66, 58);
+        base.lineTo(205, 58);
+        base.stroke();
+        base.setLineDash([]);
+        base.stroke(new Path2D('M198 -58V58 M191 -58H205 M191 58H205'));
+        base.globalAlpha = 0.9;
+        base.font = '13px monospace';
+        base.fillText('Ø 116', 154, 4);
+        for (let arm = 0; arm < 6; arm++) {
+            dottedCurve(
+                (u) => {
+                    const a = (arm * tau) / 6 + u * 3.8,
+                        r = 60 + u * 126;
+                    return [r * cos(a), r * sin(a)];
+                },
+                (x, y, i) => {
+                    dot(base, x, y, radius, x < 0 ? ink : steel);
+                    if ((i + arm * 7) % 41 === 0)
+                        dot(base, x, y, 1.65, accent, 0.9);
+                },
+            );
+        }
+    }
+
+    const outline = new Path2D(),
+        mesh = new Path2D(),
+        gear = new Path2D();
+    function mark(path, x, y, r = radius) {
+        path.moveTo(x + r, y);
+        path.arc(x, y, r, 0, tau);
+    }
+    for (const r of [15, 26, 58]) {
+        const count = Math.round((tau * r) / pitch);
+        for (let i = 0; i < count; i++) {
+            const a = (i * tau) / count;
+            if (r === 58 || cos(a) < 0) mark(outline, r * cos(a), r * sin(a));
+        }
+    }
+    dottedCurve(
+        (u) => {
+            const a = tau * u;
+            const r = 41 + 6 * Math.tanh(3 * sin(a * 12));
+            return [r * cos(a), r * sin(a)];
+        },
+        (x, y) => mark(gear, x, y),
+        pitch * 0.88,
+    );
+    for (let y = -54; y <= 54; y += pitch) mark(outline, 0, y);
+    for (let j = 1; j <= 6; j++) {
+        dottedCurve(
+            (u) => {
+                const a = (u - 0.5) * Math.PI;
+                return [j * 8.6 * cos(a), 53 * sin(a)];
+            },
+            (x, y) => {
+                if (x > 3 && Math.abs(y) < 50) mark(mesh, x, y);
+            },
+        );
+    }
+
+    function draw(time) {
+        pulse.clearRect(-250, -250, 500, 500);
+        const power = communicate(time);
+        const scale = 1 + 0.065 * power + 0.015 * sin((time * tau) / 1.1);
+        pulse.save();
+        pulse.scale(scale, scale);
+        dot(pulse, 0, 0, 58, 'white');
+        pulse.fillStyle = ink;
+        pulse.fill(outline);
+        pulse.fillStyle = steel;
+        pulse.fill(mesh);
+        dot(pulse, 0, 0, 5, accent);
+        // Advance one tooth, then rest until the next second.
+        const progress = Math.min(1, (time % 1) / 0.38);
+        const tooth =
+            Math.floor(time) + progress * progress * (3 - 2 * progress);
+        pulse.save();
+        pulse.beginPath();
+        pulse.rect(-50, -50, 50, 100);
+        pulse.clip();
+        pulse.rotate((tooth * tau) / 12);
+        pulse.fillStyle = ink;
+        pulse.fill(gear);
+        dot(pulse, 34, 0, 2.4, accent);
+        dot(pulse, -34, 0, 2.4, accent);
+        pulse.restore();
+        for (let j = 0; j < 3; j++) {
+            const angle = time * 1.6 + (j * tau) / 3;
+            dot(
+                pulse,
+                58 * cos(angle),
+                58 * sin(angle),
+                2.8,
+                j === 0 ? flow : accent,
+            );
+        }
+        pulse.restore();
+    }
+
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let frame,
+        previous,
+        visible = false,
+        time = 0;
+    function animate(now) {
+        time += Math.min(60, now - (previous ?? now)) / 1000;
         previous = now;
-        if (!paused) {
-            activity += (target - activity) * (1 - Math.exp(-dt * 3));
-            phase += dt * (0.32 + 1.05 * activity);
-        }
-        const scale = canvas.width / 500;
-        c.setTransform(scale, 0, 0, scale, 250 * scale, 250 * scale);
-        c.clearRect(-250, -250, 500, 500);
-        const halo = c.createRadialGradient(0, 0, 0, 0, 0, 225);
-        halo.addColorStop(0, '#499dff');
-        halo.addColorStop(0.35, '#70afff22');
-        halo.addColorStop(1, '#14327300');
-        dot(0, 0, 225, halo, 0.68 + 0.3 * activity);
-        for (const p of dust) {
-            const u = 1 - ((p.u + phase * 0.085 * p.speed) % 1);
-            const r = 43 + 178 * u;
-            const a =
-                (p.arm * turn) / 5 +
-                phase -
-                (3.45 + 0.75 * activity) * u +
-                p.offset;
-            const alpha =
-                Math.min(1, u * 14, (1 - u) * 6) *
-                (0.65 + 0.3 * sin(phase + p.u * 76));
-            dot(
-                r * cos(a),
-                r * sin(a),
-                p.size,
-                p.size > 1.25 ? '#185fa5' : '#3184cf',
-                alpha,
-            );
-            if (activity > 0.02 && p.size > 1.35)
-                for (let k = 1; k <= 4; k++)
-                    dot(
-                        r * cos(a - k * 0.021),
-                        r * sin(a - k * 0.021),
-                        p.size * (1 - k * 0.14),
-                        '#378add',
-                        alpha * activity * 0.55,
-                    );
-        }
-        // Rotating sphere, shaded toward the original upper-left glint.
-        for (let i = 0; i < 1750; i++) {
-            const y = (2 * (i + 0.5)) / 1750 - 1,
-                ring = sqrt(1 - y * y),
-                a = i * 2.399963 + phase;
-            const x = ring * cos(a),
-                z = ring * sin(a),
-                light = -0.42 * x - 0.55 * y + 0.72 * z;
-            dot(
-                x * 46,
-                y * 46,
-                1.25 + 0.32 * z,
-                light > 0.95 ? '#efffff' : light > 0.63 ? '#86dcff' : '#185fa5',
-                z < 0 ? 0.19 : 0.95,
-            );
-        }
-        for (let i = 0; i < 9; i++) {
-            const a = i * 2.4 + phase * 0.84,
-                r = 90 + ((i * 47) % 119);
-            const x = r * cos(a),
-                y = r * sin(a),
-                s = 5 + 2 * sin(phase * 3 + i);
-            dot(x, y, s * 1.8, '#ff6ca8', 0.09);
-            c.globalAlpha = 1;
-            c.fillStyle = '#d4537e';
-            c.beginPath();
-            for (let k = 0; k < 8; k++) {
-                const d = k % 2 ? s * 0.28 : s;
-                c.lineTo(x + d * cos((k * PI) / 4), y + d * sin((k * PI) / 4));
-            }
-            c.fill();
-            dot(x, y, 1, '#fff');
-        }
-        if (visible && !paused && !document.hidden)
-            frame = requestAnimationFrame(draw);
+        draw(time);
+        if (!motion.matches) frame = requestAnimationFrame(animate);
     }
     function refresh() {
         cancelAnimationFrame(frame);
         previous = undefined;
         if (!visible || document.hidden) return;
-        c ??= canvas.getContext('2d');
-        if (!c) return;
-        dust ??= createDust();
-        const size = Math.round(
-            canvas.clientWidth * Math.min(2, devicePixelRatio),
+        const pixels = Math.round(
+            art.getBoundingClientRect().width * Math.min(2, devicePixelRatio),
         );
-        if (canvas.width !== size || canvas.height !== size)
-            canvas.width = canvas.height = size;
-        frame = requestAnimationFrame(draw);
+        if (!pixels) return;
+        if (base.canvas.width !== pixels || base.canvas.height !== pixels) {
+            fit(base, pixels);
+            fit(pulse, pixels);
+            paintBackground();
+        }
+        frame = requestAnimationFrame(animate);
     }
-    motion.onchange = () => {
-        paused = motion.matches;
-        refresh();
-    };
-    document.addEventListener('visibilitychange', refresh);
-    const resize = new ResizeObserver(refresh);
-    resize.observe(canvas);
     const viewport = new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
         refresh();
     });
-    viewport.observe(canvas);
+    const resize = new ResizeObserver(refresh);
+    viewport.observe(art);
+    resize.observe(art);
+    motion.addEventListener('change', refresh);
+    document.addEventListener('visibilitychange', refresh);
+    window.addEventListener('resize', refresh);
     return () => {
         cancelAnimationFrame(frame);
         viewport.disconnect();
         resize.disconnect();
-        motion.onchange = null;
+        motion.removeEventListener('change', refresh);
         document.removeEventListener('visibilitychange', refresh);
+        window.removeEventListener('resize', refresh);
     };
 }
