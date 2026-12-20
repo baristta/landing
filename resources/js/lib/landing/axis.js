@@ -1,3 +1,5 @@
+import { createGears, drivenGear, gearPoints, gearAngle } from './gears';
+
 const tau = Math.PI * 2;
 const { sin, cos, pow } = Math;
 // Use the heart's outline density and particle radius in a 500-unit scene.
@@ -93,6 +95,10 @@ export function mountAxis(art) {
     if (!base || !pulse) return;
     const threadsLayer = art.querySelector('.axis-threads');
     const bodies = Array.from(art.querySelectorAll('.axis-planets > g'));
+    const spinSeconds = [42, 58, 36, 64, 50];
+    const spins = bodies.map((body) =>
+        body.querySelector('g').transform.baseVal.getItem(0),
+    );
     const labels = bodies.map((body) => body.querySelector('text'));
     const bounds = labels.map(
         (label) => 242 - label.getComputedTextLength() / 2,
@@ -108,6 +114,8 @@ export function mountAxis(art) {
                 'transform',
                 `translate(${250 + dx} ${250 + dy})`,
             );
+            const turn = (time % spinSeconds[i]) / spinSeconds[i];
+            spins[i].setRotate(i * 32 - 24 + turn * 360, 0, 0);
             const offset = Math.max(-bounds[i], Math.min(bounds[i], dx)) - dx;
             labels[i].setAttribute('transform', `translate(${offset} -32)`);
         });
@@ -196,41 +204,61 @@ export function mountAxis(art) {
         }
     }
 
-    const outline = new Path2D(),
-        mesh = new Path2D(),
-        gear = new Path2D();
-    function mark(path, x, y, r = radius) {
-        path.moveTo(x + r, y);
-        path.arc(x, y, r, 0, tau);
-    }
-    for (const r of [15, 26, 58]) {
-        const count = Math.round((tau * r) / pitch);
-        for (let i = 0; i < count; i++) {
-            const a = (i * tau) / count;
-            if (r === 58 || cos(a) < 0) mark(outline, r * cos(a), r * sin(a));
+    function gearPath(profile, hub, spacing) {
+        const path = new Path2D();
+        function mark(x, y) {
+            path.moveTo(x + radius, y);
+            path.arc(x, y, radius, 0, tau);
         }
+        dottedCurve(profile, mark, spacing);
+        const count = Math.round((tau * hub) / pitch);
+        for (let i = 0; i < count; i++) {
+            const angle = (tau * i) / count;
+            mark(hub * cos(angle), hub * sin(angle));
+        }
+        return path;
     }
-    dottedCurve(
+
+    const outerGear = gearPath(
         (u) => {
-            const a = tau * u;
-            const r = 41 + 6 * Math.tanh(3 * sin(a * 12));
-            return [r * cos(a), r * sin(a)];
+            const angle = tau * u;
+            const r = 50 + 6 * Math.tanh(3 * cos(angle * 12));
+            return [r * cos(angle), r * sin(angle)];
         },
-        (x, y) => mark(gear, x, y),
+        39,
         pitch * 0.88,
     );
-    for (let y = -54; y <= 54; y += pitch) mark(outline, 0, y);
-    for (let j = 1; j <= 6; j++) {
-        dottedCurve(
-            (u) => {
-                const a = (u - 0.5) * Math.PI;
-                return [j * 8.6 * cos(a), 53 * sin(a)];
-            },
-            (x, y) => {
-                if (x > 3 && Math.abs(y) < 50) mark(mesh, x, y);
-            },
-        );
-    }
+
+    const gearScale = 2.72;
+    const [driver, lower, upper] = createGears(-6, -0.4);
+    // Extend each branch independently so the two right gears can turn freely.
+    const train = [
+        [driver],
+        [lower, driver],
+        [upper, driver],
+        [drivenGear(lower, 7, -23, 4), lower],
+        [drivenGear(upper, 7, 21, 4), upper],
+    ];
+    const innerGears = train.map(([gear, parent]) => {
+        const phase = parent
+            ? gearAngle(gear, parent.n, gearAngle(parent, driver.n, 0))
+            : 0;
+        const step = ((parent === driver ? -1 : 1) * tau) / gear.n;
+        const path = new Path2D();
+        for (const [distance, angle, size] of gearPoints(gear, 1.25)) {
+            const x = gearScale * distance * cos(angle);
+            const y = gearScale * distance * sin(angle);
+            path.moveTo(x + size, y);
+            path.arc(x, y, size, 0, tau);
+        }
+        return {
+            x: gear.x * gearScale,
+            y: gear.y * gearScale,
+            phase,
+            step,
+            path,
+        };
+    });
 
     function draw(time) {
         pulse.clearRect(-250, -250, 500, 500);
@@ -239,34 +267,33 @@ export function mountAxis(art) {
         pulse.save();
         pulse.scale(scale, scale);
         dot(pulse, 0, 0, 58, 'white');
-        pulse.fillStyle = ink;
-        pulse.fill(outline);
-        pulse.fillStyle = steel;
-        pulse.fill(mesh);
-        dot(pulse, 0, 0, 5, accent);
         // Advance one tooth, then rest until the next second.
         const progress = Math.min(1, (time % 1) / 0.38);
         const tooth =
             Math.floor(time) + progress * progress * (3 - 2 * progress);
         pulse.save();
-        pulse.beginPath();
-        pulse.rect(-50, -50, 50, 100);
-        pulse.clip();
         pulse.rotate((tooth * tau) / 12);
         pulse.fillStyle = ink;
-        pulse.fill(gear);
-        dot(pulse, 34, 0, 2.4, accent);
-        dot(pulse, -34, 0, 2.4, accent);
-        pulse.restore();
-        for (let j = 0; j < 3; j++) {
-            const angle = time * 1.6 + (j * tau) / 3;
+        pulse.fill(outerGear);
+        for (let i = 0; i < 3; i++) {
+            const angle = (i * tau) / 3;
             dot(
                 pulse,
-                58 * cos(angle),
-                58 * sin(angle),
-                2.8,
-                j === 0 ? flow : accent,
+                49 * cos(angle),
+                49 * sin(angle),
+                2.4,
+                i === 0 ? flow : accent,
             );
+        }
+        pulse.restore();
+        for (const gear of innerGears) {
+            pulse.save();
+            pulse.translate(gear.x, gear.y);
+            pulse.rotate(gear.phase + tooth * gear.step);
+            pulse.fillStyle = ink;
+            pulse.fill(gear.path);
+            dot(pulse, 0, 0, 1.6, accent);
+            pulse.restore();
         }
         pulse.restore();
     }

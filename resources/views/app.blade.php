@@ -24,7 +24,12 @@
         @foreach ($seo['alternates'] as $locale => $url)
             <link data-inertia="alternate-{{ $locale }}" rel="alternate" hreflang="{{ $locale }}" href="{{ $url }}" />
         @endforeach
-        <link data-inertia="alternate-default" rel="alternate" hreflang="x-default" href="{{ $seo['alternates'][$localization['default']] }}" />
+        <link
+            data-inertia="alternate-default"
+            rel="alternate"
+            hreflang="x-default"
+            href="{{ $seo['alternates'][$localization['default']] }}"
+        />
     </x-inertia::head>
 </head>
 <body>
@@ -35,10 +40,17 @@
             <p class="my-6">{{ $seo['description'] }}</p>
             <nav>
                 @foreach (['home', 'honorary-dedication'] as $route)
-                    <a class="underline" href="{{ \App\Http\PublicPageUrls::translations($route, $localization['default'])[$localization['current']] }}">{{ __('seo.'.$route.'.title') }}</a>
+                    <a
+                        class="underline"
+                        href="{{ \App\Http\PublicPageUrls::translations($route, $localization['default'])[$localization['current']] }}"
+                    >{{ __('seo.'.$route.'.title') }}</a>
                 @endforeach
                 @foreach ($seo['alternates'] as $locale => $url)
-                    <a href="{{ $url }}" lang="{{ $locale }}" hreflang="{{ $locale }}">{{ $localization['available'][$locale] }}</a>
+                    <a
+                        href="{{ $url }}"
+                        lang="{{ $locale }}"
+                        hreflang="{{ $locale }}"
+                    >{{ $localization['available'][$locale] }}</a>
                 @endforeach
             </nav>
         </main>
