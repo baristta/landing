@@ -7,19 +7,13 @@ defineProps({ item: { type: Object, required: true } });
 <template>
     <div
         class="module-card"
-        style="
-            background: #ffffff;
-            padding: 28px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        "
+        style="padding: 28px; display: flex; flex-direction: column; gap: 12px"
     >
         <span
             style="
                 font-family: 'JetBrains Mono', ui-monospace, monospace;
                 font-size: 11px;
-                color: #64748b;
+                color: #93c5fd;
             "
             >{{ t(item.label) }}</span
         >
@@ -33,7 +27,14 @@ defineProps({ item: { type: Object, required: true } });
         >
             {{ t(item.title) }}
         </h3>
-        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #475569">
+        <p
+            style="
+                margin: 0;
+                font-size: 15px;
+                line-height: 1.6;
+                color: var(--module-copy);
+            "
+        >
             {{ t(item.description) }}
         </p>
     </div>

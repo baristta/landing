@@ -12,6 +12,7 @@ provideLanguage();
 </script>
 <template>
     <div
+        class="landing-page"
         style="
             --acc: #2563eb;
             font-family: 'Inter', system-ui, -apple-system, sans-serif;

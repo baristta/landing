@@ -7,7 +7,7 @@ const { language, isDefault, t } = useLanguage();
 </script>
 
 <template>
-    <footer style="border-top: 1px solid #eef2f6; padding: 28px 32px">
+    <footer style="background: #0b172b; padding: 28px 32px">
         <div
             style="
                 max-width: 1200px;
@@ -18,7 +18,7 @@ const { language, isDefault, t } = useLanguage();
                 justify-content: space-between;
                 align-items: center;
                 font-size: 14px;
-                color: #64748b;
+                color: #cbd5e1;
             "
         >
             <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -29,7 +29,8 @@ const { language, isDefault, t } = useLanguage();
                             ? dedicatoria()
                             : localizedDedication(language)
                     "
-                    class="text-blue-700 hover:underline"
+                    style="color: #93c5fd"
+                    class="hover:underline"
                     >{{ t('Dedicatoria') }}</Link
                 >
             </div>
@@ -37,7 +38,7 @@ const { language, isDefault, t } = useLanguage();
                 :aria-label="t('Pie de página')"
                 style="display: flex; gap: 24px; flex-wrap: wrap"
             >
-                <a href="https://xgc.do/" style="color: #64748b"
+                <a href="https://xgc.do/" style="color: #cbd5e1"
                     >Powered by XG Consulting</a
                 >
             </nav>

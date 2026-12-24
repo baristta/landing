@@ -488,6 +488,8 @@ export function startHeart(viz, cv, spot, nodesRefs, rev, lights) {
         hx = sr.left - vr.left + (sr.width - hs) / 2;
         hy = sr.top - vr.top + ((sr.height || hs) - hs) / 2;
         threads = [];
+        packets = [];
+        rings = [];
         const nodes = nodesRefs
             .map((el, i) => {
                 if (!el) return null;
@@ -496,40 +498,60 @@ export function startHeart(viz, cv, spot, nodesRefs, rev, lights) {
                     i,
                     x0: r.left - vr.left,
                     x1: r.right - vr.left,
-                    cy: r.top - vr.top + r.height / 2,
+                    cy:
+                        el.parentElement.offsetTop +
+                        el.offsetTop +
+                        r.height / 2,
                 };
             })
             .filter(Boolean);
-        const left = nodes
-            .filter((n) => n.x1 < hx + 4)
-            .sort((a, b) => a.cy - b.cy);
-        const right = nodes
-            .filter((n) => n.x0 > hx + hs - 4)
-            .sort((a, b) => a.cy - b.cy);
-        if (left.length !== 4 || right.length !== 4) return;
-        const mk = (n, a, side) => {
+        const stacked = nodes.every((n) => n.cy > hy + hs);
+        const mk = (n, a, side, lane) => {
             const ax = hx + (a[0] * hs) / 64,
                 ay = hy + (a[1] * hs) / 64;
-            const ex = side < 0 ? n.x1 : n.x0,
+            const entrySide = stacked ? side : -side;
+            const ex = entrySide < 0 ? n.x0 : n.x1,
                 ey = n.cy,
                 dx = Math.abs(ex - ax) * 0.5;
             const c1 = [ax + side * dx, ay],
                 c2 = [ex - side * dx, ey];
+            // Route beneath the heart along the outer gutters, clear of the cards.
+            const inset = 4 + lane * 4;
+            const rail = side < 0 ? inset : W - inset;
+            const bend = Math.min(20, Math.abs(ex - rail));
             const pts = [],
                 cum = [0];
             for (let k = 0; k <= 64; k++) {
                 const u = k / 64,
                     v = 1 - u;
-                pts.push([
-                    v * v * v * ax +
-                        3 * v * v * u * c1[0] +
-                        3 * v * u * u * c2[0] +
-                        u * u * u * ex,
-                    v * v * v * ay +
-                        3 * v * v * u * c1[1] +
-                        3 * v * u * u * c2[1] +
-                        u * u * u * ey,
-                ]);
+                if (stacked && k <= 32) {
+                    const t = k / 32;
+                    pts.push([
+                        rail + (ax - rail) * (1 - t) ** 2,
+                        ay + (hy + hs - ay) * t ** 2,
+                    ]);
+                } else if (stacked && k <= 48) {
+                    pts.push([
+                        rail,
+                        hy + hs + (ey - bend - hy - hs) * ((k - 32) / 16),
+                    ]);
+                } else if (stacked) {
+                    const t = (k - 48) / 16;
+                    pts.push([
+                        rail + (ex - rail) * t ** 2,
+                        ey - bend * (1 - t) ** 2,
+                    ]);
+                } else
+                    pts.push([
+                        v * v * v * ax +
+                            3 * v * v * u * c1[0] +
+                            3 * v * u * u * c2[0] +
+                            u * u * u * ex,
+                        v * v * v * ay +
+                            3 * v * v * u * c1[1] +
+                            3 * v * u * u * c2[1] +
+                            u * u * u * ey,
+                    ]);
                 if (k)
                     cum.push(
                         cum[k - 1] +
@@ -547,8 +569,16 @@ export function startHeart(viz, cv, spot, nodesRefs, rev, lights) {
                 order: threads.length,
             });
         };
-        left.forEach((n, k) => mk(n, ANCH_L[k], -1));
-        right.forEach((n, k) => mk(n, ANCH_R[k], 1));
+        nodes.forEach((node) => {
+            const row = node.i % 4;
+            const anchors = node.i < 4 ? ANCH_L : ANCH_R;
+            mk(
+                node,
+                anchors[stacked ? 3 - row : row],
+                node.i < 4 ? -1 : 1,
+                3 - row,
+            );
+        });
     };
     const thAt = (th, u) => {
         const s = Math.max(0, Math.min(1, u)) * th.L;
@@ -1042,7 +1072,11 @@ export function startHeart(viz, cv, spot, nodesRefs, rev, lights) {
                   if (reduce) requestAnimationFrame(frame);
               })
             : null;
-    if (ro) ro.observe(viz);
+    if (ro) {
+        ro.observe(viz);
+        ro.observe(spot);
+        nodesRefs.forEach((node) => ro.observe(node));
+    }
     if (document.fonts && document.fonts.ready)
         void document.fonts.ready.then(() => {
             if (alive) layout();

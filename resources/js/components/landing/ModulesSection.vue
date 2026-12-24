@@ -57,11 +57,7 @@ const modules = [
 <template>
     <section
         id="modulos"
-        style="
-            padding: clamp(32px, 7svh, 96px) clamp(16px, 3vw, 32px);
-            border-top: 1px solid #eef2f6;
-            background: #fafbfc;
-        "
+        style="padding: clamp(32px, 7svh, 96px) clamp(16px, 3vw, 32px)"
     >
         <div
             style="
@@ -84,7 +80,7 @@ const modules = [
                     style="
                         font-family: 'JetBrains Mono', ui-monospace, monospace;
                         font-size: 12px;
-                        color: #475569;
+                        color: var(--module-copy);
                     "
                     >{{ t('// Un solo núcleo') }}</span
                 >
@@ -106,7 +102,7 @@ const modules = [
                         margin: 0;
                         font-size: 17px;
                         line-height: 1.6;
-                        color: #475569;
+                        color: var(--module-copy);
                         text-wrap: pretty;
                     "
                 >

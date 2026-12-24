@@ -58,24 +58,27 @@ a:hover {
 }
 @media (max-width: 980px) {
     .bt-viz {
-        grid-template-columns: minmax(0, 1fr) !important;
-        gap: 32px !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 16px !important;
+        padding-inline: 28px;
     }
     .bt-side {
-        display: grid !important;
-        grid-template-columns: repeat(
-            auto-fit,
-            minmax(min(240px, 100%), 1fr)
-        ) !important;
-        justify-items: stretch;
+        align-self: start;
     }
     .bt-spot {
         order: -1;
+        grid-column: 1 / -1;
         max-width: 440px;
         justify-self: center;
     }
     .bt-node {
         max-width: none !important;
+    }
+}
+@media (max-width: 640px) {
+    .bt-viz {
+        grid-template-columns: minmax(0, 1fr) !important;
+        padding-inline: 22px;
     }
 }
 section[id] {
@@ -94,7 +97,7 @@ section[id] {
     grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
     gap: 48px;
     padding: clamp(32px, 7svh, 80px)
-        max(clamp(16px, 3vw, 32px), calc((100% - 1200px)/2));
+        max(clamp(16px, 3vw, 32px), calc((100% - 1200px) / 2));
     align-items: center;
 }
 .axis-panel h2 {
@@ -162,14 +165,38 @@ section[id] {
     }
 }
 
+.landing-page .site-header {
+    background: rgb(255 255 255 / 86%);
+    backdrop-filter: blur(18px) saturate(145%);
+}
+.landing-page main > section:has(.bt-viz) {
+    background: linear-gradient(white, #edf4ff);
+}
+#modulos {
+    --module-copy: #cbd9ed;
+    color: #f8fafc;
+    background:
+        radial-gradient(ellipse at 85% 15%, #19447b, transparent 55%),
+        radial-gradient(ellipse at 5% 90%, #13355d, transparent 48%), #0b172b;
+}
+#modulos .module-card {
+    background: linear-gradient(
+        135deg,
+        rgb(255 255 255 / 9%),
+        rgb(255 255 255 / 3%)
+    );
+    border-color: rgb(189 218 255 / 20%);
+    box-shadow: inset 0 1px rgb(255 255 255 / 7%);
+    backdrop-filter: blur(14px);
+}
 .core-extras {
-    max-width: 72rem;
+    max-width: 1200px;
     margin: 3rem auto 0;
 }
 .core-extras p {
     max-width: 68ch;
     line-height: 1.65;
-    color: #475569;
+    color: var(--module-copy);
 }
 @keyframes landing-depth {
     from {
@@ -220,7 +247,7 @@ section[id] {
 .dedication-layout {
     display: grid;
     align-items: center;
-    max-width: 72rem;
+    max-width: 1200px;
     min-height: 80svh;
     margin: auto;
     gap: 2rem;
